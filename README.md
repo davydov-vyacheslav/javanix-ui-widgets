@@ -2,27 +2,38 @@
 
 Shared React UI for the sibling PWAs (`proj-rwx`, `proj-skill`): an app header with an **app switcher** and a **profile menu**, a **left navigation** shell (sidebar from `md` up, drawer below), and a **language** setting. UI only: no backend, no shared state, no iframes. Every app stays isolated; the only thing the apps share at runtime is a public static `apps.json` listing the apps.
 
-The package is `@todo-scope/widgets`. **TODO: `todo-scope` is a placeholder** for the lowercase GitHub owner; see `TODO.md`.
+The package is `@davydov-vyacheslav/widgets`.
 
 ## Install (GitHub Packages)
 
+The package lives on GitHub Packages, not on npmjs.org. npm needs two things, both in the `.npmrc` it reads (the project `.npmrc` next to `package.json`, or `~/.npmrc`):
+
 ```ini
-# .npmrc of the consuming app: see .npmrc.example (no token in it, NODE_AUTH_TOKEN comes from the environment)
-@todo-scope:registry=https://npm.pkg.github.com
+# see .npmrc.example (no token in it, NODE_AUTH_TOKEN comes from the environment)
+@davydov-vyacheslav:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
+The first line maps the scope to the registry. It is what stops npm asking registry.npmjs.org. If it is missing from the `.npmrc` npm reads, the install fails with `404 Not Found - GET https://registry.npmjs.org/@davydov-vyacheslav%2fwidgets`. The second line hands the token to the registry.
+
 ```bash
-NODE_AUTH_TOKEN=<token with read:packages> npm install @todo-scope/widgets
+export NODE_AUTH_TOKEN=<token>   # in the shell; do not write it into the repository
+npm install @davydov-vyacheslav/widgets
 ```
+
+**The token.** GitHub Packages (npm) accepts a classic personal access token with the `read:packages` scope; fine-grained tokens are not supported by the npm registry there (stated in the GitHub Packages docs, "Working with the npm registry"). Any existing classic token with that scope can be reused. Instead of the environment variable you can put the line `//npm.pkg.github.com/:_authToken=<token>` into `~/.npmrc` (your home directory, never the repository). The account behind the token needs read access to the package.
+
+**GitHub CLI token.** `gh auth refresh -s read:packages` and then `export NODE_AUTH_TOKEN=$(gh auth token)`. Unverified: whether this works for a token of a fine-grained or other non-classic kind; the OAuth token of `gh` with the added scope is expected to behave like a classic one.
+
+**GitHub Actions.** `secrets.GITHUB_TOKEN` works as `NODE_AUTH_TOKEN` only if the consuming repository is granted access under the package's settings (Package settings, Manage Actions access). Without that grant the install fails with 403 or 404.
 
 React 19 is a peer dependency. When the package moves to a private registry only the registry URL in that `.npmrc` changes.
 
 ## Use
 
 ```tsx
-import '@todo-scope/widgets/styles.css' // once, in the app entry
-import { AppShell, SettingsPanel, labelsByLocale } from '@todo-scope/widgets'
+import '@davydov-vyacheslav/widgets/styles.css' // once, in the app entry
+import { AppShell, SettingsPanel, labelsByLocale } from '@davydov-vyacheslav/widgets'
 
 ;<AppShell
   appName="RWX"
@@ -59,10 +70,14 @@ import { AppShell, SettingsPanel, labelsByLocale } from '@todo-scope/widgets'
 Also exported: `parseApps`, `useApps`, `isCurrentApp`, `defaultLabels`, `labelsByLocale` (`en`, `ru`, `uk`, same wording as the apps), `resolveLabels` and the prop types.
 
 - **Labels.** Every component takes `labels?: Partial<Labels>`; missing keys are English. The apps own their language: the package keeps no locale state.
-- **`apps.json`.** Contract, schema and caching rules: `docs/apps-json.md`, `schema/apps.schema.json` (also `@todo-scope/widgets/apps.schema.json`).
+- **`apps.json`.** Contract, schema and caching rules: `docs/apps-json.md`, `schema/apps.schema.json` (also `@davydov-vyacheslav/widgets/apps.schema.json`).
 - **Styling.** One stylesheet (`styles.css`), classes prefixed `pw-`, no Tailwind needed. Colours come from the host app's tokens when it defines them (rwx: `--text`, `--text-2`, `--separator`, `--on-accent`; skill: `--fg`, `--muted`, `--line`, `--accent-fg`; both: `--bg`, `--surface`, `--accent`) and fall back to neutral light and dark values. Dark follows `prefers-color-scheme`, with the apps' `data-theme="light" | "dark"` override on `<html>`. Tokens are read on `:root`.
 - **Accessibility.** 44 px targets, `:focus-visible` ring, Escape closes popovers and the drawer and returns focus, arrow keys in the switcher and the profile menu, `aria-expanded`/`aria-controls`/`aria-current`, the drawer is a modal dialog with the page behind it `inert`, reduced motion respected.
 - **Security.** `apps.json` entries are rendered as links only for `http:`/`https:` URLs; `javascript:` and `data:` entries are dropped.
+
+## Demo
+
+A gallery of every component, live (light and dark, en/ru/uk, wide and phone width): <https://davydov-vyacheslav.github.io/javanix-ui-widgets/> (published by `.github/workflows/pages.yml` on every push to `main`). Locally: `npm run dev`; the static build is `npm run build:gallery`.
 
 ## Develop
 
@@ -70,7 +85,7 @@ Node 24, npm, exact dependency versions (same as the sibling frontends).
 
 ```bash
 npm ci
-npm run dev            # playground at http://localhost:5173 (src/ + playground/, sample playground/public/apps.json)
+npm run dev            # component gallery at http://localhost:5173 (src/ + playground/, sample playground/public/apps.json)
 npm run lint
 npm run typecheck
 npm test -- --run      # Vitest + Testing Library; one file: npx vitest run src/SideNav.test.tsx
@@ -80,4 +95,8 @@ npm run format:check   # Prettier (no semicolons, single quotes, 120 columns)
 
 ## Publish
 
-Tag `v<version>` (it must equal `version` in `package.json`) and push the tag: `.github/workflows/publish.yml` lints, typechecks, tests, builds and runs `npm publish` to GitHub Packages. It refuses to run while the package scope is not the lowercase repository owner. Nothing is published from this repository by hand.
+The git tag is the only source of the version; `version` in `package.json` is the placeholder `0.0.0` and is never edited by hand. Push a tag `vX.Y.Z` (for example `v0.2.0`): `.github/workflows/publish.yml` checks the tag is semver, stamps it into `package.json`, lints, typechecks, tests, builds and runs `npm publish` to GitHub Packages. A tag with a hyphen (`v0.2.0-rc.1`) is a prerelease and is published under the `next` dist-tag, so `npm install` does not pick it up by default. The workflow refuses to run while the package scope is not the lowercase repository owner. Nothing is published from this repository by hand.
+
+## License
+
+GPL-3.0-or-later, see `LICENSE`.

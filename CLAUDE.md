@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## State
 
-A React component library, built and verified (lint, typecheck, 62 tests, library build, `npm pack` contents). Not published, not yet used by any app, no git history yet (the directory is not a repository). Open items: `TODO.md`.
+A React component library, built and verified (lint, typecheck, 62 tests, library build, `npm pack` contents). Published to GitHub Packages as `@davydov-vyacheslav/widgets` (v0.1.0); the version comes from the git tag (see Publish in the README). Open items: `TODO.md`.
 
 ## What this is
 
@@ -13,19 +13,19 @@ Shared UI for the sibling PWAs `proj-rwx` (RWX) and `proj-skill` (Skill Tree) in
 - UI only. No dashboard service, no iframes, no micro-frontends, no shared backend, no shared user settings: each app is isolated. The only runtime sharing is a public static `apps.json` (contract in `docs/apps-json.md`).
 - The language is stored by each app's own backend (the scheduler and server messages use it), so `LanguageSelect`/`SettingsPanel` only take a value and report a change.
 - Each app renders the same header and the same left navigation component itself (the Google "one bar" pattern); the apps' own screens, routes and nav items stay theirs. Persistent cross-app navigation inside one page is not a goal.
-- Published as an npm package, first to GitHub Packages, possibly to a private registry later. The scope `@todo-scope` is a placeholder (see `TODO.md`); never guess the owner.
+- Published as an npm package, first to GitHub Packages, possibly to a private registry later. The scope is `@davydov-vyacheslav`.
 
 ## Commands
 
 Node 24, npm, exact dependency versions, `legacy-peer-deps=true` in `.npmrc` (all as in the sibling frontends).
 
-- `npm ci`; `npm run dev` (playground, :5173); `npm run lint`; `npm run typecheck` (`tsc -b`, includes tests and playground); `npm test -- --run`; one file `npx vitest run src/SideNav.test.tsx`; `npm run build` (`vite build && tsc -p tsconfig.build.json`); `npm run format:check` / `npm run format`.
+- `npm ci`; `npm run dev` (component gallery, :5173); `npm run build:gallery` (static gallery in `gallery-dist/`, `-- --base /<repo>/`; deployed by `pages.yml`); `npm run lint`; `npm run typecheck` (`tsc -b`, includes tests and playground); `npm test -- --run`; one file `npx vitest run src/SideNav.test.tsx`; `npm run build` (`vite build && tsc -p tsconfig.build.json`); `npm run format:check` / `npm run format`.
 - `npm pack --dry-run` shows what would be published (20 files: `dist/`, `schema/`, `package.json`, README).
 - Never `npm publish` by hand, never put a token in a file: `.npmrc` holds only `legacy-peer-deps`, `.npmrc.example` references `${NODE_AUTH_TOKEN}`.
 
 ## Layout
 
-`src/` components and hooks (`AppShell`, `AppHeader`, `AppSwitcher`, `ProfileMenu`, `SideNav`, `LanguageSelect`, `SettingsPanel`; `apps.ts` = the `apps.json` reader, cache and `useApps`; `labels.ts`; `usePopover.ts`, `useWide.ts`; `styles.css`; `index.ts` is the typed public API, `lib.ts` the build entry that adds the CSS import), `src/test/` (setup, `setWide`), `playground/` (demo app, sample `public/apps.json`), `index.html` (playground entry), `docs/` (`apps-json.md`, `apps.example.json`), `schema/apps.schema.json`, `.github/workflows/` (`ci.yml`, `publish.yml`).
+`src/` components and hooks (`AppShell`, `AppHeader`, `AppSwitcher`, `ProfileMenu`, `SideNav`, `LanguageSelect`, `SettingsPanel`; `apps.ts` = the `apps.json` reader, cache and `useApps`; `labels.ts`; `usePopover.ts`, `useWide.ts`; `styles.css`; `index.ts` is the typed public API, `lib.ts` the build entry that adds the CSS import), `src/test/` (setup, `setWide`), `playground/` (the component gallery: `Gallery.tsx` page, `ShellDemo.tsx` is what the AppShell iframes load via `?frame=wide|narrow`, sample `public/apps.json`, never published), `index.html` (playground entry), `docs/` (`apps-json.md`, `apps.example.json`), `schema/apps.schema.json`, `.github/workflows/` (`ci.yml`, `publish.yml`, `pages.yml`).
 
 ## Conventions
 
@@ -43,4 +43,4 @@ Node 24, npm, exact dependency versions, `legacy-peer-deps=true` in `.npmrc` (al
 - Testing Library does not treat `inert` as hidden: with the drawer open there are two "...navigation" buttons (header and drawer), so scope queries (`within(banner)`, `within(dialog)`).
 - A click on an `href` link in jsdom logs "Not implemented: navigation"; call `event.preventDefault()` in the `onNavigate` of the test.
 - `SideNav` resets the user's open/close choices when `activeId` changes (the active item is never hidden); that is done with state adjusted during render, because the react-hooks lint rules forbid setting state in an effect.
-- The `//` key at the top of `package.json` is a comment (the TODO about the scope); keep it until the scope is real.
+- `version` in `package.json` is the placeholder `0.0.0`; `publish.yml` stamps the version from the tag. Do not bump it by hand.

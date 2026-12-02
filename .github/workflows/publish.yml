@@ -1,6 +1,7 @@
 name: Publish
 
-# Publishes to GitHub Packages when a tag v<version> is pushed. Not run by anything else.
+# Publishes to GitHub Packages when a tag vX.Y.Z is pushed; the tag is the only source of the version
+# (package.json keeps the placeholder 0.0.0). Not run by anything else.
 on:
   push:
     tags: ['v*']
@@ -13,30 +14,38 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
           registry-url: https://npm.pkg.github.com
           cache: npm
-      - name: Check the scope and the tag
+      - name: Check the scope
         run: |
           OWNER=$(echo "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')
           NAME=$(node -p "require('./package.json').name")
-          VERSION=$(node -p "require('./package.json').version")
           if [ "${NAME%%/*}" != "@${OWNER}" ]; then
-            echo "::error::package scope '${NAME%%/*}' is not '@${OWNER}': set the real scope in package.json (see TODO.md)"
+            echo "::error::package scope '${NAME%%/*}' is not '@${OWNER}': fix the name in package.json"
             exit 1
           fi
-          if [ "${GITHUB_REF_NAME}" != "v${VERSION}" ]; then
-            echo "::error::tag ${GITHUB_REF_NAME} does not match the package.json version ${VERSION}"
+      - name: Take the version from the tag
+        run: |
+          if ! echo "${GITHUB_REF_NAME}" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'; then
+            echo "::error::tag ${GITHUB_REF_NAME} is not a semver tag (vX.Y.Z or vX.Y.Z-prerelease)"
             exit 1
           fi
+          npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test -- --run
       - run: npm run build
-      - run: npm publish --ignore-scripts
+      - name: Publish (a prerelease tag goes to the next dist-tag)
+        run: |
+          case "${GITHUB_REF_NAME}" in
+            *-*) TAG=next ;;
+            *) TAG=latest ;;
+          esac
+          npm publish --ignore-scripts --tag "${TAG}"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

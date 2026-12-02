@@ -11,10 +11,9 @@ Open items for the package, most important first. Nothing here is decided unless
 
 ## Before the first publish
 
-- [ ] **Real package scope and registry.** `@todo-scope` (name and `repository.url` in `package.json`, `.npmrc.example`, README) is a placeholder; use the lowercase GitHub owner of the repository. The publish workflow fails while the scope differs from the repository owner. Decide GitHub Packages vs a private registry (only the registry URL changes). Remove the `"//"` note from `package.json` afterwards.
-- [ ] License: `UNLICENSED` is a stand-in; decide (the siblings are private).
-- [ ] Release process: versioning policy (semver, 0.x while the API settles), changelog, tag-then-publish as in `publish.yml`, who may tag. Consumers need a token with `read:packages` locally and in their CI/Docker builds (the apps build into one image, so the Docker build needs the token as a build secret).
-- [ ] Check `publish.yml` and `ci.yml` on GitHub: they were written but never run (nothing was run against GitHub). Action versions (`checkout@v4`, `setup-node@v4`) were not looked up.
+- [ ] Decide GitHub Packages vs a private registry (only the registry URL changes; the scope is `@davydov-vyacheslav`).
+- [ ] Release process: changelog, who may tag (the tag `vX.Y.Z` is the version, see `publish.yml`). Consumers need a token with `read:packages` locally and in their CI/Docker builds (the apps build into one image, so the Docker build needs the token as a build secret).
+- [ ] Check `publish.yml` and `ci.yml` on GitHub: they were written but never run (nothing was run against GitHub). Action versions: `checkout@v5` and `setup-node@v5` (node24) were checked against their `action.yml`.
 
 ## Integration (later, in the siblings)
 
@@ -63,4 +62,4 @@ proj-rwx mounts `AppShell` from 768px up; phones keep its own tab bar and do not
 - [ ] Low: a `--pw-hairline` width variable (RWX uses 0.5px, the widgets 1px); sub-item indent aligned under the parent label.
 - [ ] Low to medium: an avatar `onError` fallback to the letter tile (a failed avatar load leaves a blank circle).
 - [ ] Low: keep one tree when `hideChrome` toggles; export `useWide`.
-- [ ] Prerequisite A1 for proj-rwx: publish `@davydov-vyacheslav/widgets` (rename in `package.json`, real `repository.url`, remove the `//` note, README `.npmrc` snippet, grant the `rwx` repository read access to the package). Until then proj-rwx's CI cannot install it.
+- [ ] Prerequisite A1 for proj-rwx: publish `@davydov-vyacheslav/widgets` (done: name, `repository.url`, README `.npmrc` snippet; left: grant the `rwx` repository read access under the package's Manage Actions access). Until then proj-rwx's CI cannot install it.

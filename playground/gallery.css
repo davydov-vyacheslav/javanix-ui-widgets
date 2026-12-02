@@ -1,0 +1,161 @@
+/* Gallery page chrome only (not part of the package). Colours are the widgets' own tokens, so it follows the theme. */
+body {
+  background: var(--pw-bg);
+  color: var(--pw-fg);
+  font-size: 15px;
+  line-height: 22px;
+}
+.g-page h1,
+.g-page h2,
+.g-page h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+.g-page code {
+  padding: 0 0.25rem;
+  border-radius: 4px;
+  background: var(--pw-surface-2);
+  font-size: 13px;
+}
+.g-top {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--pw-line);
+  background: var(--pw-surface);
+  padding-top: env(safe-area-inset-top);
+}
+.g-top-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+}
+.g-top h1 {
+  font-size: 18px;
+}
+.g-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.g-index {
+  display: flex;
+  gap: 0.25rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 0.5rem 0.25rem;
+  overflow-x: auto;
+}
+.g-index a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  color: var(--pw-accent);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.g-main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem 1rem calc(3rem + env(safe-area-inset-bottom));
+}
+.g-section {
+  scroll-margin-top: 7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--pw-line);
+}
+.g-section h2 {
+  font-size: 24px;
+}
+.g-summary {
+  margin: 0;
+  max-width: 48rem;
+  color: var(--pw-fg-2);
+}
+.g-props {
+  display: grid;
+  gap: 0.25rem 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  margin: 0;
+}
+.g-props dt,
+.g-props dd {
+  margin: 0;
+}
+.g-props dd {
+  color: var(--pw-fg-2);
+  font-size: 14px;
+}
+.g-demos {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+.g-demo {
+  min-width: 0;
+  margin: 0;
+}
+.g-demo figcaption {
+  margin-bottom: 0.375rem;
+  color: var(--pw-fg-2);
+  font-size: 13px;
+}
+.g-stage {
+  min-height: 4rem;
+  padding: 0.75rem;
+  border: 1px dashed var(--pw-line);
+  border-radius: var(--pw-radius);
+  background: var(--pw-bg);
+}
+.g-stage--tall {
+  min-height: 18rem;
+}
+/* the header is sticky in an app; inside a stage it stays put */
+.g-stage .pw-header {
+  position: static;
+}
+.g-frame-scroll {
+  overflow-x: auto;
+}
+.g-frame {
+  display: block;
+  border: 1px solid var(--pw-line);
+  border-radius: var(--pw-radius);
+  background: var(--pw-bg);
+}
+.g-frame--wide {
+  width: 1024px;
+  height: 540px;
+}
+.g-frame--narrow {
+  width: 390px;
+  max-width: 100%;
+  height: 640px;
+}
+.g-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.g-table th,
+.g-table td {
+  padding: 0.375rem 0.5rem;
+  border-bottom: 1px solid var(--pw-line);
+  text-align: left;
+}
+.g-table-wrap {
+  overflow-x: auto;
+}
+.g-demo:has(.g-frame--wide) {
+  grid-column: 1 / -1;
+}

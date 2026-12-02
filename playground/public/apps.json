@@ -1,7 +1,12 @@
 {
   "version": 1,
   "apps": [
-    { "id": "playground", "name": "Playground", "url": "/", "description": "This page (current by origin)" },
+    {
+      "id": "gallery",
+      "name": "Gallery",
+      "url": "./",
+      "description": "This page (a relative URL resolves against apps.json)"
+    },
     { "id": "rwx", "name": "RWX", "url": "https://rwx.example.com/", "description": "Books, films, reminders" },
     { "id": "skill", "name": "Skill Tree", "url": "https://skill.example.com/" },
     { "id": "broken", "name": "Dropped entry", "url": "javascript:alert(1)" }

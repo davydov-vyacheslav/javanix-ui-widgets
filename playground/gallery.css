@@ -124,23 +124,39 @@ body {
 .g-stage .pw-header {
   position: static;
 }
-.g-frame-scroll {
+.g-shell-scroll {
   overflow-x: auto;
 }
-.g-frame {
-  display: block;
+/* A contained shell: `contain: layout` makes the fixed drawer, scrim and sheet position against this box, not the window */
+.g-shell {
+  --g-h: 540px;
+  position: relative;
+  contain: layout;
+  height: var(--g-h);
+  overflow: hidden;
   border: 1px solid var(--pw-line);
   border-radius: var(--pw-radius);
   background: var(--pw-bg);
 }
-.g-frame--wide {
+.g-shell--wide {
   width: 1024px;
-  height: 540px;
 }
-.g-frame--narrow {
+.g-shell--narrow {
+  --g-h: 640px;
   width: 390px;
   max-width: 100%;
-  height: 640px;
+}
+.g-shell-inner {
+  height: 100%;
+  overflow-y: auto;
+}
+/* the shell is 100dvh tall in an app; here it is as tall as its box */
+.g-shell .pw-shell,
+.g-shell .pw-frame {
+  min-height: var(--g-h);
+}
+.g-shell .pw-sidebar {
+  max-height: calc(var(--g-h) - var(--pw-header-h));
 }
 .g-table {
   width: 100%;
@@ -156,6 +172,6 @@ body {
 .g-table-wrap {
   overflow-x: auto;
 }
-.g-demo:has(.g-frame--wide) {
+.g-demo:has(.g-shell--wide) {
   grid-column: 1 / -1;
 }

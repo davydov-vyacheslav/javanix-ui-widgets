@@ -221,16 +221,27 @@ html[data-pw-scroll-locked] {
   animation: pw-pop 120ms var(--pw-ease);
 }
 @media (max-width: 767.98px) {
-  .pw-popover {
+  .pw-popover:not(.pw-shell[data-layout='wide'] *) {
     position: static;
   }
-  .pw-panel {
+  .pw-panel:not(.pw-shell[data-layout='wide'] *) {
     position: fixed;
     top: calc(env(safe-area-inset-top) + var(--pw-header-h) + 0.25rem);
     right: 0.5rem;
     left: 0.5rem;
     max-width: none;
   }
+}
+/* AppShell layout="narrow" shows the sheet whatever the window width (same rules as above) */
+.pw-shell[data-layout='narrow'] .pw-popover {
+  position: static;
+}
+.pw-shell[data-layout='narrow'] .pw-panel {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + var(--pw-header-h) + 0.25rem);
+  right: 0.5rem;
+  left: 0.5rem;
+  max-width: none;
 }
 @keyframes pw-pop {
   from {

@@ -2,7 +2,7 @@
   "name": "@davydov-vyacheslav/widgets",
   "version": "0.0.0",
   "description": "Shared React UI for the sibling PWAs: app header with an app switcher and profile menu, left navigation shell, language setting.",
-  "license": "GPL-3.0-or-later",
+  "license": "LGPL-3.0-or-later",
   "type": "module",
   "sideEffects": [
     "**/*.css"

@@ -29,13 +29,19 @@ export interface AppShellProps {
   actions?: ReactNode
   /** Renders only `children` in a `main` landmark: no header, no navigation (a lean mode, for example for an installed PWA). */
   hideChrome?: boolean
+  /**
+   * `auto` (default): sidebar from `md` (768px) up, drawer below, decided by the window width. `wide` and `narrow` force
+   * the sidebar or the drawer layout (and the matching popover style) whatever the window width.
+   */
+  layout?: 'auto' | 'wide' | 'narrow'
   labels?: Partial<Labels>
   className?: string
   children: ReactNode
 }
 
 /**
- * Page frame: skip link, header, and the navigation as a permanent left sidebar from `md` up or a drawer below it.
+ * Page frame: skip link, header, and the navigation as a permanent left sidebar from `md` up or a drawer below it
+ * (`layout` can force either).
  * The drawer is a modal dialog: the page behind it is inert, Escape or the scrim closes it, focus returns to its button.
  */
 export function AppShell({
@@ -52,12 +58,14 @@ export function AppShell({
   profileLinks,
   actions,
   hideChrome = false,
+  layout = 'auto',
   labels,
   className,
   children,
 }: AppShellProps) {
   const l = resolveLabels(labels)
-  const wide = useWide()
+  const windowWide = useWide()
+  const wide = layout === 'auto' ? windowWide : layout === 'wide'
   const [drawerOpen, setDrawerOpen] = useState(false)
   if (wide && drawerOpen) setDrawerOpen(false) // the viewport grew: the sidebar replaces the drawer
   const baseId = useId()
@@ -100,7 +108,7 @@ export function AppShell({
   }
 
   return (
-    <div className={cx('pw', 'pw-shell', className)}>
+    <div className={cx('pw', 'pw-shell', className)} data-layout={layout === 'auto' ? undefined : layout}>
       <div className="pw-frame" inert={drawerVisible}>
         <a className="pw-skip" href={`#${mainId}`}>
           {l.skipToContent}

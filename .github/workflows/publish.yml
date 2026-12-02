@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
@@ -28,6 +30,10 @@ jobs:
             echo "::error::package scope '${NAME%%/*}' is not '@${OWNER}': fix the name in package.json"
             exit 1
           fi
+      - name: Only commits of main are released
+        run: |
+          git fetch origin main
+          git merge-base --is-ancestor "${GITHUB_SHA}" origin/main || { echo "::error::tag ${GITHUB_REF_NAME} is not on main"; exit 1; }
       - name: Take the version from the tag
         run: |
           if ! echo "${GITHUB_REF_NAME}" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'; then

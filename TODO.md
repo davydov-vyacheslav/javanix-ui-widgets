@@ -2,19 +2,6 @@
 
 Open items for the package, most important first. Nothing here is decided unless it says so.
 
-## Repository
-
-- [ ] `git init` is done (branch `main`), but **nothing is committed yet**. Review `git status`, make the first commit.
-- [ ] Create the GitHub repository, add `origin`, push `main`. The package scope (below) must then be set to the lowercase GitHub owner.
-- [ ] Enable GitHub Actions and run `ci.yml` once; then make it a required check and protect `main`.
-- [ ] Add a `.gitattributes` (line endings) if the siblings use one.
-
-## Before the first publish
-
-- [ ] Decide GitHub Packages vs a private registry (only the registry URL changes; the scope is `@davydov-vyacheslav`).
-- [ ] Release process: changelog, who may tag (the tag `vX.Y.Z` is the version, see `publish.yml`). Consumers need a token with `read:packages` locally and in their CI/Docker builds (the apps build into one image, so the Docker build needs the token as a build secret).
-- [ ] Check `publish.yml` and `ci.yml` on GitHub: they were written but never run (nothing was run against GitHub). Action versions: `checkout@v5` and `setup-node@v5` (node24) were checked against their `action.yml`.
-
 ## Integration (later, in the siblings)
 
 - [ ] Integrate into `proj-rwx` and `proj-skill`: each has its own tokens, shell and routing (rwx has a bottom tab bar below `md` and a sidebar from it, skill a tree view); decide how the header, the drawer and the sidebar replace or coexist with the existing shell. Needs an OpenSpec change in each app (app-shell spec) first; their `CLAUDE.md` asks for that.

@@ -189,3 +189,39 @@ describe('AppShell structure', () => {
     expect(screen.getByRole('link', { name: 'К содержимому' })).toBeTruthy()
   })
 })
+
+describe.each([false, true])('AppShell layout prop, window wide: %s', (windowWide) => {
+  const shell = (layout?: 'auto' | 'wide' | 'narrow') =>
+    render(
+      <AppShell appName="RWX" nav={nav} layout={layout}>
+        <p>content</p>
+      </AppShell>,
+    )
+
+  it("'wide' shows the sidebar and no menu button", () => {
+    setWide(windowWide)
+    const { container } = shell('wide')
+    expect(container.querySelector('.pw-sidebar')).not.toBeNull()
+    expect(screen.queryByRole('button', { name: /navigation$/ })).toBeNull()
+    expect(container.querySelector('.pw-shell')?.getAttribute('data-layout')).toBe('wide')
+  })
+
+  it("'narrow' shows the menu button and a drawer, no sidebar", () => {
+    setWide(windowWide)
+    const { container } = shell('narrow')
+    expect(container.querySelector('.pw-sidebar')).toBeNull()
+    fireEvent.click(menuButton())
+    expect(screen.getByRole('dialog', { name: 'Navigation' })).toBeTruthy()
+    expect(container.querySelector('.pw-shell')?.getAttribute('data-layout')).toBe('narrow')
+  })
+
+  it("'auto' (and no prop) follows the window width", () => {
+    setWide(windowWide)
+    for (const layout of [undefined, 'auto'] as const) {
+      const { container, unmount } = shell(layout)
+      expect(container.querySelector('.pw-sidebar') !== null).toBe(windowWide)
+      expect(container.querySelector('.pw-shell')?.hasAttribute('data-layout')).toBe(false)
+      unmount()
+    }
+  })
+})

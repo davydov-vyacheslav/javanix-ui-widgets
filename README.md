@@ -4,6 +4,8 @@ Shared React UI for the sibling PWAs (`proj-rwx`, `proj-skill`): an app header w
 
 The package is `@davydov-vyacheslav/widgets`.
 
+**Live demo of every component: <https://davydov-vyacheslav.github.io/javanix-ui-widgets/>**
+
 ## Install (GitHub Packages)
 
 The package lives on GitHub Packages, not on npmjs.org. npm needs two things, both in the `.npmrc` it reads (the project `.npmrc` next to `package.json`, or `~/.npmrc`):
@@ -57,15 +59,15 @@ import { AppShell, SettingsPanel, labelsByLocale } from '@davydov-vyacheslav/wid
 </AppShell>
 ```
 
-| Component        | What it is                                                                                                                            |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `AppShell`       | Page frame: skip link, header, sidebar (`md` and up) or modal drawer (below), `main`. `hideChrome` renders only `children` in `main`. |
-| `AppHeader`      | Top bar: menu button (phone), logo and name, then `actions`, `switcher`, `profile` slots.                                             |
-| `AppSwitcher`    | Button and panel with the apps from `apps.json`: stale-while-revalidate list, static fallback, current app marked.                    |
-| `ProfileMenu`    | Account button with a WAI-ARIA menu: who is signed in, extra entries, sign out. Makes no requests.                                    |
-| `SideNav`        | Navigation tree: leaves (links or buttons), collapsible groups, `aria-current="page"` on the active leaf.                             |
-| `LanguageSelect` | Segmented buttons for up to three languages, a select for more; reports a change only. Stores nothing.                                |
-| `SettingsPanel`  | Titled section: the language row plus whatever the app puts inside.                                                                   |
+| Component        | What it is                                                                                                                                                                                                  |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AppShell`       | Page frame: skip link, header, sidebar (`md` and up) or modal drawer (below), `main`. `hideChrome` renders only `children` in `main`; `layout` (`auto`, `wide`, `narrow`) forces the sidebar or the drawer. |
+| `AppHeader`      | Top bar: menu button (phone), logo and name, then `actions`, `switcher`, `profile` slots.                                                                                                                   |
+| `AppSwitcher`    | Button and panel with the apps from `apps.json`: stale-while-revalidate list, static fallback, current app marked.                                                                                          |
+| `ProfileMenu`    | Account button with a WAI-ARIA menu: who is signed in, extra entries, sign out. Makes no requests.                                                                                                          |
+| `SideNav`        | Navigation tree: leaves (links or buttons), collapsible groups, `aria-current="page"` on the active leaf.                                                                                                   |
+| `LanguageSelect` | Segmented buttons for up to three languages, a select for more; reports a change only. Stores nothing.                                                                                                      |
+| `SettingsPanel`  | Titled section: the language row plus whatever the app puts inside.                                                                                                                                         |
 
 Also exported: `parseApps`, `useApps`, `isCurrentApp`, `defaultLabels`, `labelsByLocale` (`en`, `ru`, `uk`, same wording as the apps), `resolveLabels` and the prop types.
 
@@ -99,4 +101,4 @@ The git tag is the only source of the version; `version` in `package.json` is th
 
 ## License
 
-GPL-3.0-or-later, see `LICENSE`.
+GNU Lesser General Public License v3.0 or later (LGPL-3.0-or-later), see `LICENSE`; `COPYING` is the GNU GPL v3 text that the LGPL refers to.

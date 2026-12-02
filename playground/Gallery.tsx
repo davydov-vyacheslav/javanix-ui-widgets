@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import {
   AppHeader,
+  AppShell,
   AppSwitcher,
   LanguageSelect,
   ProfileMenu,
@@ -9,7 +10,7 @@ import {
   labelsByLocale,
   type LabelLocale,
 } from '../src'
-import { applyTheme, appsUrl, frameUrl, languagesAll, locales, nav, themes, type Theme } from './demoData'
+import { applyTheme, appsUrl, languagesAll, locales, nav, themes, type Theme } from './demoData'
 
 const names = ['AppShell', 'AppHeader', 'AppSwitcher', 'ProfileMenu', 'SideNav', 'LanguageSelect', 'SettingsPanel']
 
@@ -53,14 +54,60 @@ function Demo({ title, tall, children }: { title: string; tall?: boolean; childr
   )
 }
 
-function Frame({ kind, theme, locale }: { kind: 'wide' | 'narrow'; theme: Theme; locale: LabelLocale }) {
+/** A real AppShell in a bordered box: `layout` decides sidebar or drawer, the window width does not. */
+function ShellDemo({
+  layout,
+  locale,
+  onLocale,
+}: {
+  layout: 'wide' | 'narrow'
+  locale: LabelLocale
+  onLocale: (locale: LabelLocale) => void
+}) {
+  const [active, setActive] = useState('home')
+  const [signedIn, setSignedIn] = useState(true)
+  const labels = labelsByLocale[locale]
   return (
-    <div className="g-frame-scroll">
-      <iframe
-        className={`g-frame g-frame--${kind}`}
-        title={kind === 'wide' ? 'AppShell at 1024px width' : 'AppShell at 390px width (phone)'}
-        src={frameUrl(kind, theme, locale)}
-      />
+    <div className="g-shell-scroll">
+      <div className={`g-shell g-shell--${layout}`}>
+        <div className="g-shell-inner">
+          <AppShell
+            appName="Demo app"
+            layout={layout}
+            nav={nav}
+            activeNavId={active}
+            onNavigate={(item, event) => {
+              event.preventDefault()
+              setActive(item.id)
+            }}
+            appsUrl={appsUrl}
+            appsFallback={[{ id: 'gallery', name: 'Gallery (fallback)', url: './' }]}
+            currentAppId="gallery"
+            user={signedIn ? { name: 'Ada Lovelace' } : undefined}
+            onLogout={() => setSignedIn(false)}
+            profileLinks={[{ id: 'settings', label: 'Settings', onSelect: () => setActive('settings') }]}
+            labels={labels}
+          >
+            <SettingsPanel
+              language={{
+                value: locale,
+                onChange: (code) => onLocale(code as LabelLocale),
+                languages: languagesAll.slice(0, 3),
+              }}
+              labels={labels}
+            >
+              <p>
+                Active navigation item: <strong>{active}</strong>
+              </p>
+              {!signedIn && (
+                <button type="button" className="pw-card" onClick={() => setSignedIn(true)}>
+                  Signed out: sign in again
+                </button>
+              )}
+            </SettingsPanel>
+          </AppShell>
+        </div>
+      </div>
     </div>
   )
 }
@@ -193,13 +240,17 @@ export function Gallery() {
             ['appsUrl, appsFallback, currentAppId', 'the app switcher (omit appsUrl for none)'],
             ['user, onLogout, profileLinks', 'the profile menu'],
             ['actions, hideChrome, labels', 'extra header controls, lean mode (main only), text overrides'],
+            [
+              "layout: 'auto' | 'wide' | 'narrow'",
+              'auto (default) follows the window width; wide forces the sidebar, narrow the drawer and sheet popovers',
+            ],
           ]}
         >
-          <Demo title="Wide, 1024px: sidebar and header (scroll sideways on a small screen)">
-            <Frame kind="wide" theme={theme} locale={locale} />
+          <Demo title={'layout="wide" in a 1024px box: sidebar and header (scroll sideways on a small screen)'}>
+            <ShellDemo layout="wide" locale={locale} onLocale={setLocale} />
           </Demo>
-          <Demo title="Phone, 390px: menu button and drawer (tap the menu button)">
-            <Frame kind="narrow" theme={theme} locale={locale} />
+          <Demo title={'layout="narrow" in a 390px box: menu button and drawer (tap the menu button)'}>
+            <ShellDemo layout="narrow" locale={locale} onLocale={setLocale} />
           </Demo>
         </Section>
 

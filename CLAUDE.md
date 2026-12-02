@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## State
 
-A React component library, built and verified (lint, typecheck, 62 tests, library build, `npm pack` contents). Published to GitHub Packages as `@davydov-vyacheslav/widgets` (v0.1.0); the version comes from the git tag (see Publish in the README). Open items: `TODO.md`.
+A React component library, built and verified (lint, typecheck, 68 tests, library build, `npm pack` contents). Published to GitHub Packages as `@davydov-vyacheslav/widgets`; the version exists only as a git tag `vX.Y.Z` (`git tag -l`, see Publish in the README); no document states the current number. Open items: `TODO.md`.
 
 ## What this is
 
@@ -25,7 +25,7 @@ Node 24, npm, exact dependency versions, `legacy-peer-deps=true` in `.npmrc` (al
 
 ## Layout
 
-`src/` components and hooks (`AppShell`, `AppHeader`, `AppSwitcher`, `ProfileMenu`, `SideNav`, `LanguageSelect`, `SettingsPanel`; `apps.ts` = the `apps.json` reader, cache and `useApps`; `labels.ts`; `usePopover.ts`, `useWide.ts`; `styles.css`; `index.ts` is the typed public API, `lib.ts` the build entry that adds the CSS import), `src/test/` (setup, `setWide`), `playground/` (the component gallery: `Gallery.tsx` page, `ShellDemo.tsx` is what the AppShell iframes load via `?frame=wide|narrow`, sample `public/apps.json`, never published), `index.html` (playground entry), `docs/` (`apps-json.md`, `apps.example.json`), `schema/apps.schema.json`, `.github/workflows/` (`ci.yml`, `publish.yml`, `pages.yml`).
+`src/` components and hooks (`AppShell`, `AppHeader`, `AppSwitcher`, `ProfileMenu`, `SideNav`, `LanguageSelect`, `SettingsPanel`; `apps.ts` = the `apps.json` reader, cache and `useApps`; `labels.ts`; `usePopover.ts`, `useWide.ts`; `styles.css`; `index.ts` is the typed public API, `lib.ts` the build entry that adds the CSS import), `src/test/` (setup, `setWide`), `playground/` (the component gallery: `Gallery.tsx` page, the AppShell demos are real shells in bordered boxes with `layout="wide"` and `"narrow"`, sample `public/apps.json`, never published), `index.html` (playground entry), `docs/` (`apps-json.md`, `apps.example.json`), `schema/apps.schema.json`, `.github/workflows/` (`ci.yml`, `publish.yml`, `pages.yml`).
 
 ## Conventions
 

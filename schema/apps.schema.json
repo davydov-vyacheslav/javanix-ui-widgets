@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/proj-widgets/apps.schema.json",
+  "title": "apps.json",
+  "description": "The public list of apps the app switcher links to. Informative: parseApps() in the package is the reference reader and is more lenient (it drops bad entries instead of rejecting the document).",
+  "type": "object",
+  "required": ["version", "apps"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "apps": {
+      "type": "array",
+      "description": "Display order. ids must be unique (the first of a repeated id wins).",
+      "items": { "$ref": "#/$defs/app" }
+    }
+  },
+  "$defs": {
+    "app": {
+      "type": "object",
+      "required": ["id", "name", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; matched by the `currentId` prop of the switcher."
+        },
+        "name": { "type": "string", "minLength": 1, "description": "Shown in the switcher." },
+        "url": {
+          "type": "string",
+          "description": "http(s) URL of the app; relative values resolve against the URL apps.json was fetched from."
+        },
+        "icon": {
+          "type": "string",
+          "description": "http(s) URL of a square icon; relative values resolve like `url`. A letter tile is shown when absent."
+        },
+        "description": { "type": "string", "description": "One short line under the name." }
+      }
+    }
+  }
+}

@@ -1,0 +1,527 @@
+/*
+  The only stylesheet of the package: `import '@scope/widgets/styles.css'` once in the app.
+  Colours come from the host app's tokens when it defines them (rwx: --text, --text-2, --separator, --on-accent; skill: --fg,
+  --muted, --line, --accent-fg; both: --bg, --surface, --accent) and fall back to neutral values, in light and dark
+  (prefers-color-scheme, with the same data-theme='light' | 'dark' override the apps use). The tokens are read on :root.
+*/
+:root {
+  --pw-bg: var(--bg, #f2f2f7);
+  --pw-surface: var(--surface, #ffffff);
+  --pw-surface-2: var(--surface-2, #e9e9ee);
+  --pw-fg: var(--text, var(--fg, #111114));
+  --pw-fg-2: var(--text-2, var(--muted, #5a5a62));
+  --pw-line: var(--separator, var(--line, #d4d4da));
+  --pw-accent: var(--accent, #0a5cd6);
+  --pw-on-accent: var(--on-accent, var(--accent-fg, #ffffff));
+  --pw-accent-soft: var(--accent-soft, color-mix(in srgb, var(--pw-accent) 14%, transparent));
+  --pw-scrim: var(--scrim, rgba(0, 0, 0, 0.4));
+  --pw-sidebar-w: 14rem;
+  --pw-header-h: 3.5rem;
+  --pw-radius: 12px;
+  --pw-radius-sm: 8px;
+  --pw-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+  --pw-ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --pw-bg: var(--bg, #000000);
+    --pw-surface: var(--surface, #1c1c1e);
+    --pw-surface-2: var(--surface-2, #2c2c2e);
+    --pw-fg: var(--text, var(--fg, #f5f5f7));
+    --pw-fg-2: var(--text-2, var(--muted, #a3a3ab));
+    --pw-line: var(--separator, var(--line, #3a3a3e));
+    --pw-accent: var(--accent, #5aa9ff);
+    --pw-on-accent: var(--on-accent, var(--accent-fg, #00162e));
+    --pw-scrim: var(--scrim, rgba(0, 0, 0, 0.6));
+  }
+}
+:root[data-theme='dark'] {
+  --pw-bg: var(--bg, #000000);
+  --pw-surface: var(--surface, #1c1c1e);
+  --pw-surface-2: var(--surface-2, #2c2c2e);
+  --pw-fg: var(--text, var(--fg, #f5f5f7));
+  --pw-fg-2: var(--text-2, var(--muted, #a3a3ab));
+  --pw-line: var(--separator, var(--line, #3a3a3e));
+  --pw-accent: var(--accent, #5aa9ff);
+  --pw-on-accent: var(--on-accent, var(--accent-fg, #00162e));
+  --pw-scrim: var(--scrim, rgba(0, 0, 0, 0.6));
+}
+
+.pw,
+.pw *,
+.pw *::before,
+.pw *::after {
+  box-sizing: border-box;
+}
+.pw {
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--pw-fg);
+}
+.pw :focus-visible {
+  outline: 2px solid var(--pw-accent);
+  outline-offset: 2px;
+}
+
+/* a modal drawer is open: the page behind it does not scroll */
+html[data-pw-scroll-locked] {
+  overflow: hidden;
+}
+
+.pw-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* shell */
+.pw-shell {
+  min-height: 100dvh;
+  background: var(--pw-bg);
+}
+.pw-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.pw-skip {
+  position: absolute;
+  top: -4rem;
+  left: 0.5rem;
+  z-index: 60;
+  padding: 0.75rem 1rem;
+  border-radius: var(--pw-radius-sm);
+  background: var(--pw-accent);
+  color: var(--pw-on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.pw-skip:focus {
+  top: 0.5rem;
+}
+.pw-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.pw-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.pw-sidebar {
+  position: sticky;
+  top: calc(var(--pw-header-h) + env(safe-area-inset-top));
+  align-self: flex-start;
+  flex: none;
+  width: var(--pw-sidebar-w);
+  max-height: calc(100dvh - var(--pw-header-h) - env(safe-area-inset-top));
+  overflow-y: auto;
+  padding: 0.5rem;
+  border-right: 1px solid var(--pw-line);
+  background: var(--pw-surface);
+}
+
+/* header */
+.pw-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: calc(var(--pw-header-h) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) calc(env(safe-area-inset-right) + 0.75rem) 0
+    calc(env(safe-area-inset-left) + 0.75rem);
+  border-bottom: 1px solid var(--pw-line);
+  background: var(--pw-surface);
+}
+.pw-brand {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.pw-logo {
+  display: inline-flex;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+.pw-logo > * {
+  width: 100%;
+  height: 100%;
+}
+.pw-title {
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pw-header-end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* 44x44 targets */
+.pw-iconbtn,
+.pw-profile-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pw-radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.pw-iconbtn:active,
+.pw-profile-btn:active {
+  background: var(--pw-surface-2);
+}
+@media (hover: hover) {
+  .pw-iconbtn:hover,
+  .pw-profile-btn:hover {
+    background: var(--pw-surface-2);
+  }
+}
+
+/* popovers: anchored under the button from md up, a full-width sheet under the header below it */
+.pw-popover {
+  position: relative;
+}
+.pw-panel {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  z-index: 30;
+  min-width: 14rem;
+  max-width: min(22rem, calc(100vw - 1rem));
+  padding: 0.5rem;
+  border: 1px solid var(--pw-line);
+  border-radius: var(--pw-radius);
+  background: var(--pw-surface);
+  box-shadow: var(--pw-shadow);
+  animation: pw-pop 120ms var(--pw-ease);
+}
+@media (max-width: 767.98px) {
+  .pw-popover {
+    position: static;
+  }
+  .pw-panel {
+    position: fixed;
+    top: calc(env(safe-area-inset-top) + var(--pw-header-h) + 0.25rem);
+    right: 0.5rem;
+    left: 0.5rem;
+    max-width: none;
+  }
+}
+@keyframes pw-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* app switcher */
+.pw-apps-list,
+.pw-nav-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pw-app {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.5rem;
+  border-radius: var(--pw-radius-sm);
+  color: inherit;
+  text-decoration: none;
+}
+.pw-app:hover {
+  background: var(--pw-surface-2);
+}
+.pw-app[aria-current='true'] {
+  background: var(--pw-surface-2);
+  font-weight: 600;
+}
+/* the current app is marked by a dot as well, never by colour alone */
+.pw-app[aria-current='true']::after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-inline-start: auto;
+  border-radius: 50%;
+  background: var(--pw-accent);
+}
+.pw-app-icon,
+.pw-avatar {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+}
+.pw-app-icon {
+  border-radius: var(--pw-radius-sm);
+}
+.pw-avatar {
+  border-radius: 50%;
+}
+.pw-app-icon--letter,
+.pw-avatar--letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pw-accent);
+  color: var(--pw-on-accent);
+  font-weight: 700;
+}
+.pw-app-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pw-app-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pw-app-desc,
+.pw-foot {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--pw-fg-2);
+}
+.pw-empty {
+  margin: 0;
+  padding: 0.75rem;
+  color: var(--pw-fg-2);
+}
+
+/* profile menu */
+.pw-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--pw-line);
+}
+.pw-profile-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pw-profile-name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pw-menu {
+  display: flex;
+  flex-direction: column;
+}
+.pw-menuitem,
+.pw-nav-item {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: var(--pw-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pw-menuitem:hover,
+.pw-menuitem:focus-visible,
+.pw-nav-item:hover {
+  background: var(--pw-surface-2);
+}
+.pw-sep {
+  height: 1px;
+  margin: 0.25rem 0;
+  background: var(--pw-line);
+}
+
+/* navigation tree */
+.pw-nav-item {
+  gap: 0.5rem;
+  padding-inline: 0.75rem;
+}
+.pw-nav-item[aria-current='page'] {
+  background: var(--pw-accent-soft);
+  color: var(--pw-accent);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--pw-accent);
+}
+.pw-nav-group {
+  font-weight: 600;
+}
+.pw-nav-icon {
+  display: inline-flex;
+  flex: none;
+}
+.pw-nav-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pw-chevron {
+  display: inline-flex;
+  flex: none;
+  margin-inline-start: auto;
+  transition: transform 120ms;
+}
+.pw-chevron[data-open='true'] {
+  transform: rotate(90deg);
+}
+.pw-nav-sub {
+  padding-inline-start: 0.75rem;
+}
+
+/* drawer (below md) */
+.pw-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--pw-scrim);
+  animation: pw-fade 200ms;
+}
+.pw-drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 50;
+  width: min(18rem, 85vw);
+  overflow-y: auto;
+  padding: env(safe-area-inset-top) 0.5rem env(safe-area-inset-bottom) calc(env(safe-area-inset-left) + 0.5rem);
+  background: var(--pw-surface);
+  box-shadow: var(--pw-shadow);
+  animation: pw-slide 280ms var(--pw-ease);
+}
+.pw-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--pw-header-h);
+  padding-inline-start: 0.5rem;
+}
+@keyframes pw-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pw-slide {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+/* settings */
+.pw-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 36rem;
+  padding: 1rem;
+}
+.pw-settings-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 28px;
+}
+.pw-card {
+  padding: 0.75rem;
+  border: 1px solid var(--pw-line);
+  border-radius: var(--pw-radius);
+  background: var(--pw-surface);
+}
+.pw-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.pw-row-label {
+  font-weight: 600;
+}
+.pw-segments {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--pw-radius);
+  background: var(--pw-surface-2);
+}
+.pw-segment {
+  appearance: none;
+  min-width: 3.5rem;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: var(--pw-radius-sm);
+  background: transparent;
+  color: var(--pw-fg-2);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pw-segment[aria-pressed='true'] {
+  background: var(--pw-surface);
+  color: var(--pw-fg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+.pw-segment:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.pw-select {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--pw-line);
+  border-radius: var(--pw-radius-sm);
+  background: var(--pw-surface);
+  color: var(--pw-fg);
+  font: inherit;
+  font-size: 16px; /* 16px or more: iOS does not zoom on focus */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-panel,
+  .pw-scrim,
+  .pw-drawer {
+    animation: none;
+  }
+  .pw-chevron {
+    transition: none;
+  }
+}

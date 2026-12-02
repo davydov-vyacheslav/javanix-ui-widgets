@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "apps": [
+    {
+      "id": "rwx",
+      "name": "RWX",
+      "url": "https://rwx.example.com/",
+      "icon": "https://rwx.example.com/icon-192.png",
+      "description": "Books, films, reminders"
+    },
+    {
+      "id": "skill",
+      "name": "Skill Tree",
+      "url": "https://skill.example.com/",
+      "description": "Personal development tree"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Copy the two lines below into your project's .npmrc (or ~/.npmrc) to install this package from GitHub Packages.
+# TODO: replace "todo-scope" with the lowercase GitHub owner of this repository (same as the scope in package.json).
+# Never put a token here: NODE_AUTH_TOKEN comes from the environment (a classic PAT with read:packages locally,
+# secrets.GITHUB_TOKEN in GitHub Actions). When this moves to a private registry, only this registry URL changes.
+@todo-scope:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "apps": [
+    { "id": "playground", "name": "Playground", "url": "/", "description": "This page (current by origin)" },
+    { "id": "rwx", "name": "RWX", "url": "https://rwx.example.com/", "description": "Books, films, reminders" },
+    { "id": "skill", "name": "Skill Tree", "url": "https://skill.example.com/" },
+    { "id": "broken", "name": "Dropped entry", "url": "javascript:alert(1)" }
+  ]
+}

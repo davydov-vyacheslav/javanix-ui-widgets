@@ -34,6 +34,18 @@ describe('SelectRow', () => {
     expect(document.activeElement).not.toBe(select)
   })
 
+  it('marks the select after a mouse press until a key is pressed or it blurs (no ring for the pointer)', () => {
+    render(row())
+    const select = screen.getByRole('combobox')
+    fireEvent.pointerDown(select)
+    expect(select.hasAttribute('data-pointer')).toBe(true)
+    fireEvent.keyDown(select, { key: 'ArrowDown' })
+    expect(select.hasAttribute('data-pointer')).toBe(false)
+    fireEvent.pointerDown(select)
+    fireEvent.blur(select)
+    expect(select.hasAttribute('data-pointer')).toBe(false)
+  })
+
   it('can be disabled', () => {
     render(row({ disabled: true }))
     expect((screen.getByRole('combobox') as HTMLSelectElement).disabled).toBe(true)

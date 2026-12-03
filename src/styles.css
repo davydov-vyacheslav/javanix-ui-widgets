@@ -706,6 +706,9 @@ html[data-pw-scroll-locked] {
   white-space: nowrap;
   cursor: pointer;
 }
+.pw-select-row-select[data-pointer]:focus-visible {
+  outline: none;
+}
 .pw-select-row-select:disabled {
   opacity: 0.6;
   cursor: default;

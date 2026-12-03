@@ -16,7 +16,8 @@ export interface SelectRowProps {
 export function SelectRow({ label, value, onChange, disabled, children, className }: SelectRowProps) {
   const labelId = useId()
   // Chrome keeps focus on a select after a mouse pick: drop it then so no ring is painted; the keyboard keeps focus
-  // and the :focus-visible ring.
+  // and the :focus-visible ring. WebKit also matches :focus-visible on a mouse-focused select, so a pointer press marks
+  // the select (`data-pointer`, see styles.css) until a key is pressed or it blurs.
   const pointer = useRef(false)
   return (
     <div className={cx('pw', 'pw-select-row', className)}>
@@ -29,12 +30,21 @@ export function SelectRow({ label, value, onChange, disabled, children, classNam
           className="pw-select-row-select"
           value={value}
           disabled={disabled}
-          onPointerDown={() => (pointer.current = true)}
+          onPointerDown={(event) => {
+            pointer.current = true
+            event.currentTarget.dataset.pointer = ''
+          }}
+          onKeyDown={(event) => {
+            delete event.currentTarget.dataset.pointer
+          }}
           onChange={(event) => {
             onChange(event.target.value)
             if (pointer.current) event.target.blur()
           }}
-          onBlur={() => (pointer.current = false)}
+          onBlur={(event) => {
+            pointer.current = false
+            delete event.currentTarget.dataset.pointer
+          }}
         >
           {children}
         </select>

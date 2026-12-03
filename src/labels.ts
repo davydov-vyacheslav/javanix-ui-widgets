@@ -6,6 +6,9 @@ export interface Labels {
   appsEmpty: string
   openNavigation: string
   closeNavigation: string
+  /** Header button that hides the permanent sidebar (wide layout, `sidebarCollapsible`). */
+  hideNavigation: string
+  showNavigation: string
   /** Name of the navigation landmark. */
   navigation: string
   /** Name of the profile menu. */
@@ -24,6 +27,8 @@ export const defaultLabels: Labels = {
   appsEmpty: 'No apps available',
   openNavigation: 'Open navigation',
   closeNavigation: 'Close navigation',
+  hideNavigation: 'Hide navigation',
+  showNavigation: 'Show navigation',
   navigation: 'Navigation',
   account: 'Account',
   signedInAs: 'Signed in as',
@@ -41,6 +46,8 @@ export const labelsByLocale: Record<LabelLocale, Labels> = {
     appsEmpty: 'Нет доступных приложений',
     openNavigation: 'Открыть навигацию',
     closeNavigation: 'Закрыть навигацию',
+    hideNavigation: 'Скрыть навигацию',
+    showNavigation: 'Показать навигацию',
     navigation: 'Навигация',
     account: 'Аккаунт',
     signedInAs: 'Вы вошли как',
@@ -54,6 +61,8 @@ export const labelsByLocale: Record<LabelLocale, Labels> = {
     appsEmpty: 'Немає доступних застосунків',
     openNavigation: 'Відкрити навігацію',
     closeNavigation: 'Закрити навігацію',
+    hideNavigation: 'Сховати навігацію',
+    showNavigation: 'Показати навігацію',
     navigation: 'Навігація',
     account: 'Обліковий запис',
     signedInAs: 'Ви увійшли як',

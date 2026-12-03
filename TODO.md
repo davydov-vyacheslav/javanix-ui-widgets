@@ -24,6 +24,7 @@ Open items for the package, most important first. Nothing here is decided unless
 ## API and scope
 
 - [ ] The API is a first cut: `AppShell` props are many and flat; the nav tree has no icons set, badges or a bottom tab bar variant. Collect what the apps actually need during integration before freezing it at 1.0.
+- [ ] Collapsible sidebar (`sidebarCollapsible`): icon rail with group flyouts (menu pattern), a custom tooltip and a fixed-position flyout are covered by tests but not checked on real devices or with screen readers (the tooltip must not be announced twice); the flyout closes on scroll or resize instead of following; nested groups are flattened in the flyout; the collapsed state is not remembered by the package (apps persist it). The expanded nav items now start 4px from the sidebar padding (icon column shared with the rail): needs a look in rwx.
 - [ ] `SettingsPanel` only has the language row; app settings (timezone, export, delete) stay in the apps. Decide whether a shared sign-out/account section belongs here.
 - [ ] No Storybook; the playground is the only visual check. Add visual regression only if reviews keep finding regressions.
 

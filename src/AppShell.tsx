@@ -3,9 +3,10 @@ import type { AppEntry } from './apps'
 import { AppHeader } from './AppHeader'
 import { AppSwitcher } from './AppSwitcher'
 import { cx } from './cx'
-import { CloseIcon } from './icons'
+import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from './icons'
 import { resolveLabels, type Labels } from './labels'
 import { ProfileMenu, type ProfileLink, type ProfileUser } from './ProfileMenu'
+import { RailNav } from './RailNav'
 import { SideNav, type NavItem } from './SideNav'
 import { useWide } from './useWide'
 
@@ -34,6 +35,18 @@ export interface AppShellProps {
    * the sidebar or the drawer layout (and the matching popover style) whatever the window width.
    */
   layout?: 'auto' | 'wide' | 'narrow'
+  /**
+   * Wide layout only: the sidebar gets a toggle button at its top and collapses to a narrow rail (`--pw-sidebar-rail-w`,
+   * 3.25rem) of the same height: every top-level entry stays as an icon (`NavItem.icon`, or a letter badge) and a group
+   * opens a flyout with its children. Default false. The package stores nothing: persist the
+   * choice in the app via `onSidebarCollapsedChange`.
+   */
+  sidebarCollapsible?: boolean
+  /** Controlled collapsed state; with it `defaultSidebarCollapsed` is ignored. */
+  sidebarCollapsed?: boolean
+  onSidebarCollapsedChange?: (collapsed: boolean) => void
+  /** Initial state when `sidebarCollapsed` is not given. */
+  defaultSidebarCollapsed?: boolean
   labels?: Partial<Labels>
   className?: string
   children: ReactNode
@@ -59,6 +72,10 @@ export function AppShell({
   actions,
   hideChrome = false,
   layout = 'auto',
+  sidebarCollapsible = false,
+  sidebarCollapsed,
+  onSidebarCollapsedChange,
+  defaultSidebarCollapsed = false,
   labels,
   className,
   children,
@@ -68,12 +85,20 @@ export function AppShell({
   const wide = layout === 'auto' ? windowWide : layout === 'wide'
   const [drawerOpen, setDrawerOpen] = useState(false)
   if (wide && drawerOpen) setDrawerOpen(false) // the viewport grew: the sidebar replaces the drawer
+  const [innerCollapsed, setInnerCollapsed] = useState(defaultSidebarCollapsed)
+  const collapsed = sidebarCollapsed ?? innerCollapsed
+  const toggleSidebar = () => {
+    if (sidebarCollapsed === undefined) setInnerCollapsed(!collapsed)
+    onSidebarCollapsedChange?.(!collapsed)
+  }
   const baseId = useId()
   const mainId = `${baseId}-main`
   const drawerId = `${baseId}-drawer`
+  const sidebarId = `${baseId}-sidebar`
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const drawerRef = useRef<HTMLElement>(null)
   const hasNav = nav.length > 0
+  const railed = sidebarCollapsible && collapsed
   const drawerVisible = !hideChrome && hasNav && !wide && drawerOpen
 
   const closeDrawer = () => {
@@ -136,8 +161,33 @@ export function AppShell({
         />
         <div className="pw-body">
           {hasNav && wide && (
-            <aside className="pw-sidebar">
-              <SideNav items={nav} activeId={activeNavId} onNavigate={onNavigate} labels={labels} />
+            <aside className={cx('pw-sidebar', railed && 'pw-sidebar--rail')}>
+              {sidebarCollapsible ? (
+                <>
+                  <div className="pw-sidebar-head">
+                    <button
+                      type="button"
+                      className="pw-sidebar-toggle"
+                      aria-label={railed ? l.showNavigation : l.hideNavigation}
+                      aria-expanded={!railed}
+                      aria-controls={sidebarId}
+                      onClick={toggleSidebar}
+                    >
+                      {railed ? <ChevronRightIcon /> : <ChevronLeftIcon />}
+                      {!railed && <span className="pw-nav-label">{l.hideNavigation}</span>}
+                    </button>
+                  </div>
+                  <div id={sidebarId}>
+                    {railed ? (
+                      <RailNav items={nav} activeId={activeNavId} onNavigate={onNavigate} labels={labels} />
+                    ) : (
+                      <SideNav items={nav} activeId={activeNavId} onNavigate={onNavigate} labels={labels} />
+                    )}
+                  </div>
+                </>
+              ) : (
+                <SideNav items={nav} activeId={activeNavId} onNavigate={onNavigate} labels={labels} />
+              )}
             </aside>
           )}
           <main id={mainId} className="pw-main">

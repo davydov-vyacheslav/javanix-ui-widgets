@@ -31,6 +31,18 @@ export const CloseIcon = () => (
   </Icon>
 )
 
+export const ChevronLeftIcon = () => (
+  <Icon>
+    <path d="M15 5l-7 7 7 7" />
+  </Icon>
+)
+
+export const ChevronRightIcon = () => (
+  <Icon>
+    <path d="M9 5l7 7-7 7" />
+  </Icon>
+)
+
 /** 3x3 dots: the app switcher glyph. */
 export const GridIcon = () => (
   <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">

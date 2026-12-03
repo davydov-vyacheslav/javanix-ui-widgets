@@ -156,7 +156,7 @@ body {
   min-height: var(--g-h);
 }
 .g-shell .pw-sidebar {
-  max-height: calc(var(--g-h) - var(--pw-header-h));
+  height: calc(var(--g-h) - var(--pw-header-h));
 }
 .g-table {
   width: 100%;

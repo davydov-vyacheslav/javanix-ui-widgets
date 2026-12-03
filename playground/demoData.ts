@@ -1,4 +1,5 @@
 import type { LabelLocale, LanguageOption, NavItem } from '../src'
+import { HomeIcon, MediaIcon, SettingsIcon } from './navIcons'
 
 export type Theme = 'auto' | 'light' | 'dark'
 
@@ -15,10 +16,11 @@ export function applyTheme(theme: Theme) {
 export const appsUrl = `${import.meta.env.BASE_URL}apps.json`
 
 export const nav: NavItem[] = [
-  { id: 'home', label: 'Home', href: '#home' },
+  { id: 'home', label: 'Home', href: '#home', icon: HomeIcon },
   {
     id: 'media',
     label: 'Media',
+    icon: MediaIcon,
     children: [
       { id: 'books', label: 'Books', href: '#books' },
       { id: 'movies', label: 'Movies', href: '#movies' },
@@ -32,7 +34,7 @@ export const nav: NavItem[] = [
       { id: 'export', label: 'Export', href: '#export' },
     ],
   },
-  { id: 'settings', label: 'Settings', href: '#settings' },
+  { id: 'settings', label: 'Settings', href: '#settings', icon: SettingsIcon },
 ]
 
 export const languagesAll: readonly LanguageOption[] = [

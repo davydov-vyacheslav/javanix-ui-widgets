@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## State
 
-A React component library, built and verified (lint, typecheck, 68 tests, library build, `npm pack` contents). Published to GitHub Packages as `@davydov-vyacheslav/widgets`; the version exists only as a git tag `vX.Y.Z` (`git tag -l`, see Publish in the README); no document states the current number. Open items: `TODO.md`.
+A React component library, built and verified (lint, typecheck, 89 tests, library build, `npm pack` contents). Published to GitHub Packages as `@davydov-vyacheslav/widgets`; the version exists only as a git tag `vX.Y.Z` (`git tag -l`, see Publish in the README); no document states the current number. Open items: `TODO.md`.
 
 ## What this is
 

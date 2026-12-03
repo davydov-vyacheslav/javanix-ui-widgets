@@ -57,10 +57,14 @@ function Demo({ title, tall, children }: { title: string; tall?: boolean; childr
 /** A real AppShell in a bordered box: `layout` decides sidebar or drawer, the window width does not. */
 function ShellDemo({
   layout,
+  collapsible = false,
+  collapsed = false,
   locale,
   onLocale,
 }: {
   layout: 'wide' | 'narrow'
+  collapsible?: boolean
+  collapsed?: boolean
   locale: LabelLocale
   onLocale: (locale: LabelLocale) => void
 }) {
@@ -74,6 +78,8 @@ function ShellDemo({
           <AppShell
             appName="Demo app"
             layout={layout}
+            sidebarCollapsible={collapsible}
+            defaultSidebarCollapsed={collapsed}
             nav={nav}
             activeNavId={active}
             onNavigate={(item, event) => {
@@ -239,6 +245,10 @@ export function Gallery() {
             ['nav, activeNavId, onNavigate', 'the navigation tree, the current leaf, and routing inside the app'],
             ['appsUrl, appsFallback, currentAppId', 'the app switcher (omit appsUrl for none)'],
             ['user, onLogout, profileLinks', 'the profile menu'],
+            [
+              'sidebarCollapsible, sidebarCollapsed, onSidebarCollapsedChange, defaultSidebarCollapsed',
+              'wide layout: a toggle at the top of the sidebar collapses it to a rail (--pw-sidebar-rail-w, 3.25rem) of the same height; every top-level entry stays as an icon (NavItem.icon, or a letter badge), a group opens a flyout; controlled or uncontrolled, the app persists it',
+            ],
             ['actions, hideChrome, labels', 'extra header controls, lean mode (main only), text overrides'],
             [
               "layout: 'auto' | 'wide' | 'narrow'",
@@ -248,6 +258,20 @@ export function Gallery() {
         >
           <Demo title={'layout="wide" in a 1024px box: sidebar and header (scroll sideways on a small screen)'}>
             <ShellDemo layout="wide" locale={locale} onLocale={setLocale} />
+          </Demo>
+          <Demo
+            title={
+              'layout="wide" with sidebarCollapsible: the chevron at the top collapses the sidebar to an icon rail; Home, Settings and the Tools group (letter badge, no icon) stay reachable, Media opens a flyout (live)'
+            }
+          >
+            <ShellDemo layout="wide" collapsible locale={locale} onLocale={setLocale} />
+          </Demo>
+          <Demo
+            title={
+              'layout="wide" with defaultSidebarCollapsed: starts as an icon rail (try Tab, Enter, arrows and Escape on a group; expand with the chevron)'
+            }
+          >
+            <ShellDemo layout="wide" collapsible collapsed locale={locale} onLocale={setLocale} />
           </Demo>
           <Demo title={'layout="narrow" in a 390px box: menu button and drawer (tap the menu button)'}>
             <ShellDemo layout="narrow" locale={locale} onLocale={setLocale} />
@@ -343,7 +367,7 @@ export function Gallery() {
           name="SideNav"
           summary="The navigation tree: leaves (links or buttons) and collapsible groups; the active leaf is marked and its groups are open."
           props={[
-            ['items', 'NavItem tree: id, label, href, optional children'],
+            ['items', 'NavItem tree: id, label, href, optional icon (decorative ReactNode) and children'],
             ['activeId, onNavigate', 'current leaf (aria-current), activation handler'],
             ['defaultExpandedIds', 'groups that start open'],
           ]}

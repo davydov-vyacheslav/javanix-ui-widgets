@@ -8,6 +8,11 @@ export interface NavItem {
   id: string
   label: string
   href?: string
+  /**
+   * Optional glyph (your own inline SVG or component; the package bundles no icon set). Decorative: hidden from
+   * assistive technology, the accessible name is always the label. It is the entry's face in the collapsed rail;
+   * without it the rail shows a badge with the first letter of the label.
+   */
   icon?: ReactNode
   children?: readonly NavItem[]
 }
@@ -25,7 +30,7 @@ export interface SideNavProps {
 }
 
 /** Ids of the groups that contain the leaf `targetId`, or null when it is not in the tree. */
-function ancestorsOf(items: readonly NavItem[], targetId: string, trail: string[] = []): string[] | null {
+export function ancestorsOf(items: readonly NavItem[], targetId: string, trail: string[] = []): string[] | null {
   for (const item of items) {
     if (item.children?.length) {
       const found = ancestorsOf(item.children, targetId, [...trail, item.id])
@@ -65,7 +70,11 @@ function NavLevel({ items, activeId, baseId, isOpen, toggle, onNavigate, nested 
                 aria-controls={panelId}
                 onClick={() => toggle(item.id)}
               >
-                {item.icon && <span className="pw-nav-icon">{item.icon}</span>}
+                {item.icon && (
+                  <span className="pw-nav-icon" aria-hidden="true">
+                    {item.icon}
+                  </span>
+                )}
                 <span className="pw-nav-label">{item.label}</span>
                 <span className="pw-chevron" data-open={open}>
                   <ChevronIcon />
@@ -88,7 +97,11 @@ function NavLevel({ items, activeId, baseId, isOpen, toggle, onNavigate, nested 
         const current = item.id === activeId ? 'page' : undefined
         const content = (
           <>
-            {item.icon && <span className="pw-nav-icon">{item.icon}</span>}
+            {item.icon && (
+              <span className="pw-nav-icon" aria-hidden="true">
+                {item.icon}
+              </span>
+            )}
             <span className="pw-nav-label">{item.label}</span>
           </>
         )

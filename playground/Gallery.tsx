@@ -5,6 +5,7 @@ import {
   AppSwitcher,
   LanguageSelect,
   ProfileMenu,
+  SelectRow,
   SettingsPanel,
   SideNav,
   labelsByLocale,
@@ -12,7 +13,16 @@ import {
 } from '../src'
 import { applyTheme, appsUrl, languagesAll, locales, nav, themes, type Theme } from './demoData'
 
-const names = ['AppShell', 'AppHeader', 'AppSwitcher', 'ProfileMenu', 'SideNav', 'LanguageSelect', 'SettingsPanel']
+const names = [
+  'AppShell',
+  'AppHeader',
+  'AppSwitcher',
+  'ProfileMenu',
+  'SideNav',
+  'LanguageSelect',
+  'SelectRow',
+  'SettingsPanel',
+]
 
 function Section({
   name,
@@ -114,6 +124,19 @@ function ShellDemo({
           </AppShell>
         </div>
       </div>
+    </div>
+  )
+}
+
+function Zone({ disabled }: { disabled?: boolean }) {
+  const [value, setValue] = useState('utc')
+  return (
+    <div style={{ background: 'var(--pw-surface)', borderRadius: 'var(--pw-radius)' }}>
+      <SelectRow label="Timezone" value={value} onChange={setValue} disabled={disabled}>
+        <option value="utc">UTC</option>
+        <option value="kyiv">Europe/Kyiv</option>
+        <option value="ny">America/New_York</option>
+      </SelectRow>
     </div>
   )
 }
@@ -413,6 +436,24 @@ export function Gallery() {
           </Demo>
           <Demo title="Four languages (select)">
             <Languages count={4} locale={locale} />
+          </Demo>
+        </Section>
+
+        <Section
+          name="SelectRow"
+          summary="A grouped-list row: label on the left, a native select on the right with a chevron. The app supplies the options and the card around it."
+          props={[
+            ['label', 'visible text and the accessible name of the select'],
+            ['value, onChange', 'controlled; onChange gets the option value'],
+            ['disabled', 'dims the select'],
+            ['children', 'the option elements'],
+          ]}
+        >
+          <Demo title="Enabled">
+            <Zone />
+          </Demo>
+          <Demo title="Disabled">
+            <Zone disabled />
           </Demo>
         </Section>
 

@@ -674,6 +674,51 @@ html[data-pw-scroll-locked] {
   font-size: 16px; /* 16px or more: iOS does not zoom on focus */
 }
 
+/* SelectRow: a grouped-list row, label left, native select right */
+.pw-select-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0 1rem;
+  font-size: 16px;
+}
+.pw-select-row-label {
+  flex: none;
+}
+.pw-select-row-field {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+.pw-select-row-select {
+  min-width: 0;
+  height: 44px;
+  padding: 0 1.5rem 0 0.5rem;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  color: var(--pw-fg-2);
+  font: inherit;
+  text-align-last: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pw-select-row-select:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.pw-select-row-chevron {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  translate: 0 -50%;
+  color: var(--pw-fg-2);
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pw-panel,
   .pw-scrim,

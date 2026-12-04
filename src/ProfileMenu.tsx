@@ -1,4 +1,5 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react'
+import { Avatar } from './Avatar'
 import { cx } from './cx'
 import { resolveLabels, type Labels } from './labels'
 import { usePopover } from './usePopover'
@@ -22,17 +23,6 @@ export interface ProfileMenuProps {
   links?: readonly ProfileLink[]
   labels?: Partial<Labels>
   className?: string
-}
-
-function Avatar({ user }: { user: ProfileUser }) {
-  if (user.avatarUrl) {
-    return <img className="pw-avatar" src={user.avatarUrl} alt="" referrerPolicy="no-referrer" />
-  }
-  return (
-    <span className="pw-avatar pw-avatar--letter" aria-hidden="true">
-      {(Array.from(user.name.trim())[0] ?? '?').toUpperCase()}
-    </span>
-  )
 }
 
 /** Account button with a menu (WAI-ARIA menu button): who is signed in, extra entries, sign out. Makes no requests. */
@@ -101,12 +91,12 @@ export function ProfileMenu({ user, onLogout, links = [], labels, className }: P
         onClick={() => setOpen(!open)}
         onKeyDown={onTriggerKeyDown}
       >
-        <Avatar user={user} />
+        <Avatar name={user.name} url={user.avatarUrl} />
       </button>
       {open && (
         <div className="pw-panel pw-profile-panel">
           <div className="pw-profile-head">
-            <Avatar user={user} />
+            <Avatar name={user.name} url={user.avatarUrl} />
             <div className="pw-profile-who">
               <span className="pw-foot">{l.signedInAs}</span>
               <span className="pw-profile-name">{user.name}</span>

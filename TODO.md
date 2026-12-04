@@ -25,8 +25,16 @@ Open items for the package, most important first. Nothing here is decided unless
 
 - [ ] The API is a first cut: `AppShell` props are many and flat; the nav tree has no icons set, badges or a bottom tab bar variant. Collect what the apps actually need during integration before freezing it at 1.0.
 - [ ] Collapsible sidebar (`sidebarCollapsible`): icon rail with group flyouts (menu pattern), a custom tooltip and a fixed-position flyout are covered by tests but not checked on real devices or with screen readers (the tooltip must not be announced twice); the flyout closes on scroll or resize instead of following; nested groups are flattened in the flyout; the collapsed state is not remembered by the package (apps persist it). The expanded nav items now start 4px from the sidebar padding (icon column shared with the rail): needs a look in rwx.
-- [ ] `SettingsPanel` only has the language row; app settings (timezone, export, delete) stay in the apps. Decide whether a shared sign-out/account section belongs here.
+- [x] `SettingsPanel` only has the language row; app settings (timezone) stay in the apps. A shared export and delete-account block now exists as `AccountDataSection` (0.3.0), used inside or beside `SettingsPanel`. Still open: whether a shared sign-out row belongs here.
 - [ ] No Storybook; the playground is the only visual check. Add visual regression only if reviews keep finding regressions.
+
+## Shared components (decided 2026-12-04, 0.3.0)
+
+- [x] `Dialog`, `ConfirmDialog`, `Avatar`, `Link`, `createCsrfMiddleware`, `AccountDataSection` extracted from the apps (two of the apps had identical copies).
+- [ ] Release `v0.3.0`; the apps then replace their local copies of these components (tracked in the apps).
+- [ ] rwx keeps its own `ConfirmDialog` (centered alert dialog with scrim tap, pending semantics, tone, width, its own scroll lock) and its own settings look: decide with the owner whether rwx adopts `Dialog` for its sheets, or the widgets grow the missing options. Not done on purpose: the copies are not the same behaviour.
+- [ ] `FormFooter` and the field and button class names of the apps (Tailwind) stay per app; the `pw-btn` classes cover dialogs only.
+- [ ] The i18n frame (`useT`, plural rules, formatting) is not shared: the copies differ from app to app and the texts are the apps'.
 
 ## Assumptions made (not confirmed)
 
@@ -48,6 +56,6 @@ proj-rwx mounts `AppShell` from 768px up; phones keep its own tab bar and do not
 - [ ] Medium: the skip link should be a button that focuses `main` and leaves the URL alone (it writes `#<id>`, which hash routers misread).
 - [ ] Medium: document `--pw-header-h`, `--pw-sidebar-w` and the overridable `pw-*` class names as public API.
 - [ ] Low: a `--pw-hairline` width variable (RWX uses 0.5px, the widgets 1px); sub-item indent aligned under the parent label.
-- [ ] Low to medium: an avatar `onError` fallback to the letter tile (a failed avatar load leaves a blank circle).
+- [x] Low to medium: an avatar `onError` fallback to the letter tile (done in 0.3.0: `Avatar`, used by `ProfileMenu`).
 - [ ] Low: keep one tree when `hideChrome` toggles; export `useWide`.
 - [ ] Prerequisite A1 for proj-rwx: publish `@davydov-vyacheslav/widgets` (done: name, `repository.url`, README `.npmrc` snippet; left: grant the `rwx` repository read access under the package's Manage Actions access). Until then proj-rwx's CI cannot install it.

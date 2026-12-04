@@ -15,6 +15,8 @@
   --pw-on-accent: var(--on-accent, var(--accent-fg, #ffffff));
   --pw-accent-soft: var(--accent-soft, color-mix(in srgb, var(--pw-accent) 14%, transparent));
   --pw-scrim: var(--scrim, rgba(0, 0, 0, 0.4));
+  --pw-danger: var(--danger, #c0201a);
+  --pw-on-danger: var(--danger-fg, #ffffff);
   --pw-sidebar-w: 14rem;
   --pw-sidebar-rail-w: 3rem;
   --pw-header-h: 3.5rem;
@@ -34,6 +36,8 @@
     --pw-accent: var(--accent, #5aa9ff);
     --pw-on-accent: var(--on-accent, var(--accent-fg, #00162e));
     --pw-scrim: var(--scrim, rgba(0, 0, 0, 0.6));
+    --pw-danger: var(--danger, #ff6b61);
+    --pw-on-danger: var(--danger-fg, #2a0000);
   }
 }
 :root[data-theme='dark'] {
@@ -46,6 +50,8 @@
   --pw-accent: var(--accent, #5aa9ff);
   --pw-on-accent: var(--on-accent, var(--accent-fg, #00162e));
   --pw-scrim: var(--scrim, rgba(0, 0, 0, 0.6));
+  --pw-danger: var(--danger, #ff6b61);
+  --pw-on-danger: var(--danger-fg, #2a0000);
 }
 
 .pw,
@@ -732,4 +738,106 @@ html[data-pw-scroll-locked] {
   .pw-sidebar {
     transition: none;
   }
+}
+
+/* buttons of dialogs and of the account data block */
+.pw-btn {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--pw-line);
+  border-radius: var(--pw-radius);
+  background: var(--pw-surface);
+  color: var(--pw-fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pw-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.pw-btn--danger {
+  border-color: transparent;
+  background: var(--pw-danger);
+  color: var(--pw-on-danger);
+}
+.pw-btn--danger-outline {
+  border-color: var(--pw-danger);
+  color: var(--pw-danger);
+}
+
+/* Dialog and ConfirmDialog: a bottom sheet on phones, centred from 640px */
+.pw-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--pw-dialog-z, 60);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--pw-scrim);
+}
+.pw-dialog {
+  width: 100%;
+  max-width: 28rem;
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem;
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  border-radius: 1rem 1rem 0 0;
+  background: var(--pw-surface);
+  color: var(--pw-fg);
+  box-shadow: var(--pw-shadow);
+}
+@media (min-width: 640px) {
+  .pw-dialog-overlay {
+    align-items: center;
+    padding: 1rem;
+  }
+  .pw-dialog {
+    border-radius: 1rem;
+  }
+}
+.pw-dialog-title {
+  margin: 0 0 0.75rem;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+.pw-dialog-body {
+  margin: 0;
+  color: var(--pw-fg-2);
+  overflow-wrap: anywhere;
+}
+.pw-dialog-error {
+  margin: 0.75rem 0 0;
+  color: var(--pw-danger);
+}
+.pw-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* AccountDataSection */
+.pw-data-title {
+  margin: 0 0 0.5rem;
+  padding-inline: 0.25rem;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--pw-fg-2);
+}
+.pw-data-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.pw-data-actions .pw-btn {
+  width: 100%;
+}
+.pw-data-error {
+  margin: 0;
+  color: var(--pw-danger);
 }

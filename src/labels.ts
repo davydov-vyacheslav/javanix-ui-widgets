@@ -17,6 +17,17 @@ export interface Labels {
   signOut: string
   settings: string
   language: string
+  cancel: string
+  /** Heading of the account data block. */
+  dataTitle: string
+  exportData: string
+  /** The export button while the file is being made. */
+  exporting: string
+  deleteAccount: string
+  deleteAccountTitle: string
+  deleteAccountConfirm: string
+  /** Shown when a request failed and the app gave no text of its own. */
+  genericError: string
 }
 
 export type LabelLocale = 'en' | 'ru' | 'uk'
@@ -35,6 +46,14 @@ export const defaultLabels: Labels = {
   signOut: 'Sign out',
   settings: 'Settings',
   language: 'Language',
+  cancel: 'Cancel',
+  dataTitle: 'Account data',
+  exportData: 'Export my data',
+  exporting: 'Preparing…',
+  deleteAccount: 'Delete account',
+  deleteAccountTitle: 'Delete account?',
+  deleteAccountConfirm: 'Delete account',
+  genericError: 'Something went wrong. Try again.',
 }
 
 /** Ready-made catalogues for the locales the sibling apps ship (same wording as their own settings screens). */
@@ -54,6 +73,14 @@ export const labelsByLocale: Record<LabelLocale, Labels> = {
     signOut: 'Выйти',
     settings: 'Настройки',
     language: 'Язык',
+    cancel: 'Отмена',
+    dataTitle: 'Данные аккаунта',
+    exportData: 'Экспортировать мои данные',
+    exporting: 'Готовим файл…',
+    deleteAccount: 'Удалить аккаунт',
+    deleteAccountTitle: 'Удалить аккаунт?',
+    deleteAccountConfirm: 'Удалить аккаунт',
+    genericError: 'Что-то пошло не так. Попробуйте ещё раз.',
   },
   uk: {
     skipToContent: 'Перейти до вмісту',
@@ -69,6 +96,14 @@ export const labelsByLocale: Record<LabelLocale, Labels> = {
     signOut: 'Вийти',
     settings: 'Налаштування',
     language: 'Мова',
+    cancel: 'Скасувати',
+    dataTitle: 'Дані акаунта',
+    exportData: 'Експортувати мої дані',
+    exporting: 'Готуємо файл…',
+    deleteAccount: 'Видалити акаунт',
+    deleteAccountTitle: 'Видалити акаунт?',
+    deleteAccountConfirm: 'Видалити акаунт',
+    genericError: 'Щось пішло не так. Спробуйте ще раз.',
   },
 }
 

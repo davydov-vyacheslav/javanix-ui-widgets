@@ -16,7 +16,7 @@ export default defineConfig(({ mode }) => ({
           copyPublicDir: false,
           cssCodeSplit: false,
           lib: { entry: 'src/lib.ts', formats: ['es'], fileName: 'index', cssFileName: 'styles' },
-          rollupOptions: { external: ['react', 'react/jsx-runtime'] },
+          rollupOptions: { external: ['react', 'react/jsx-runtime', 'react-dom'] },
         },
   test: {
     environment: 'jsdom',

@@ -1,6 +1,12 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import {
+  AccountDataSection,
   AppHeader,
+  Avatar,
+  ConfirmDialog,
+  Dialog,
+  Link,
+  createCsrfMiddleware,
   AppShell,
   AppSwitcher,
   LanguageSelect,
@@ -22,6 +28,12 @@ const names = [
   'LanguageSelect',
   'SelectRow',
   'SettingsPanel',
+  'Dialog',
+  'ConfirmDialog',
+  'Avatar',
+  'Link',
+  'AccountDataSection',
+  'createCsrfMiddleware',
 ]
 
 function Section({
@@ -125,6 +137,82 @@ function ShellDemo({
         </div>
       </div>
     </div>
+  )
+}
+
+function DialogDemo({ confirm }: { confirm?: boolean }) {
+  const [open, setOpen] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const close = () => {
+    setBusy(false)
+    setOpen(false)
+  }
+  return (
+    <>
+      <button type="button" className="pw-btn" onClick={() => setOpen(true)}>
+        {confirm ? 'Delete the draft' : 'Rename project'}
+      </button>
+      {open &&
+        (confirm ? (
+          <ConfirmDialog
+            title="Delete the draft?"
+            body="It cannot be restored."
+            confirmLabel="Delete"
+            cancelLabel="Cancel"
+            busy={busy}
+            error={null}
+            onConfirm={() => {
+              setBusy(true)
+              setTimeout(close, 600)
+            }}
+            onCancel={close}
+          />
+        ) : (
+          <Dialog title="Rename project" onClose={close}>
+            <input aria-label="Name" defaultValue="Spain trip" className="pw-card" style={{ width: '100%' }} />
+            <div className="pw-dialog-actions">
+              <button type="button" className="pw-btn" onClick={close}>
+                Cancel
+              </button>
+              <button type="button" className="pw-btn" onClick={close}>
+                Save
+              </button>
+            </div>
+          </Dialog>
+        ))}
+    </>
+  )
+}
+
+function AccountDemo({ fail, labels }: { fail?: boolean; labels: (typeof labelsByLocale)[LabelLocale] }) {
+  const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
+  return (
+    <AccountDataSection
+      labels={labels}
+      deleteBody="Your projects, pins and share links are deleted for good."
+      errorText={() => 'The server did not answer.'}
+      onExport={async () => {
+        await wait(700)
+        if (fail) throw new Error('offline')
+      }}
+      onDelete={async () => {
+        await wait(700)
+        if (fail) throw new Error('offline')
+      }}
+    />
+  )
+}
+
+function CsrfDemo() {
+  const m = createCsrfMiddleware({ csrfToken: () => 'demo-token' })
+  const post = new Request('https://app.test/api', { method: 'POST' })
+  const get = new Request('https://app.test/api', { method: 'GET' })
+  m.onRequest({ request: post })
+  m.onRequest({ request: get })
+  return (
+    <pre className="pw-card" style={{ margin: 0 }}>
+      {`POST  X-XSRF-TOKEN: ${post.headers.get('X-XSRF-TOKEN')}\nGET   X-XSRF-TOKEN: ${get.headers.get('X-XSRF-TOKEN') ?? '(none)'}`}
+    </pre>
   )
 }
 
@@ -476,6 +564,105 @@ export function Gallery() {
                 <input type="checkbox" />
               </label>
             </SettingsPanel>
+          </Demo>
+        </Section>
+        <Section
+          name="Dialog"
+          summary="Modal sheet: a bottom sheet on phones, centred from 640px. Rendered into body, the page behind is inert, focus moves in and returns to the opener, Escape calls onClose. No strings of its own."
+          props={[
+            ['title', 'the heading and the accessible name'],
+            ['onClose', 'called on Escape (the app decides whether to close)'],
+            ['children', 'the content: fields and buttons (classes pw-btn, pw-dialog-actions)'],
+            ['className', 'extra class on the panel'],
+          ]}
+        >
+          <Demo title="A form dialog">
+            <DialogDemo />
+          </Demo>
+        </Section>
+
+        <Section
+          name="ConfirmDialog"
+          summary="A Dialog that asks before a destructive action. Focus starts on Cancel; an error keeps it open; busy disables the danger button."
+          props={[
+            ['title, body', 'the question and what happens'],
+            ['confirmLabel, cancelLabel', 'button texts (the app translates)'],
+            ['busy, error', 'a request is running; the failure text, announced as an alert'],
+            ['onConfirm, onCancel', 'Escape cancels too'],
+          ]}
+        >
+          <Demo title="Confirm, then busy for 600 ms">
+            <DialogDemo confirm />
+          </Demo>
+        </Section>
+
+        <Section
+          name="Avatar"
+          summary="The user's picture, or a letter tile with no url or when the picture fails to load (never a blank circle). ProfileMenu uses it."
+          props={[
+            ['name', 'the user name, source of the initials'],
+            ['url', 'the picture'],
+            ['letters', '1 (first letter, default) or 2 (first and second word)'],
+            ['size', 'diameter in px, default 32'],
+          ]}
+        >
+          <Demo title="Letter tiles">
+            <div style={{ display: 'flex', gap: 12 }}>
+              <Avatar name="Ada Lovelace" />
+              <Avatar name="Ada Lovelace" letters={2} size={40} />
+              <Avatar name="" />
+            </div>
+          </Demo>
+          <Demo title="A picture that fails to load falls back">
+            <Avatar name="Grace Hopper" url="https://invalid.invalid/none.png" letters={2} size={40} />
+          </Demo>
+        </Section>
+
+        <Section
+          name="Link"
+          summary="An in-app link: a real anchor that goes through the app's router on a plain click and is left to the browser on a modified click (new tab, copy)."
+          props={[
+            ['to', 'the path; also the href'],
+            ['onNavigate', "the app's router function"],
+            ['other anchor props', 'className, aria-current, target ...'],
+          ]}
+        >
+          <Demo title="Plain click is routed, Ctrl or Cmd click opens a tab">
+            <Link to="#Link" onNavigate={() => alert('onNavigate("#Link")')} className="pw-btn">
+              Go to /projects
+            </Link>
+          </Demo>
+        </Section>
+
+        <Section
+          name="AccountDataSection"
+          summary="The account data block of a settings screen: export of the user's data and deletion of the account with a confirmation. The calls and the wording of what is lost belong to the app."
+          props={[
+            ['onExport, onDelete', 'async functions; reject to show the error'],
+            ['deleteBody', 'what is lost, in the app words (the confirmation text)'],
+            ['errorText', 'turns a rejection into text; default the genericError label'],
+            ['title, labels, className', 'heading override, ready en/ru/uk catalogues, extra class'],
+          ]}
+        >
+          <Demo title="Works">
+            <AccountDemo labels={labels} />
+          </Demo>
+          <Demo title="Every request fails">
+            <AccountDemo fail labels={labels} />
+          </Demo>
+        </Section>
+
+        <Section
+          name="createCsrfMiddleware"
+          summary="A middleware for openapi-fetch (a plain object of that shape; the package depends neither on the library nor on any generated types): adds the CSRF header to unsafe requests and reports a 401."
+          props={[
+            ['csrfToken', 'reads the token; default the XSRF-TOKEN cookie'],
+            ['onUnauthorized', 'called on every 401 answer'],
+            ['readCookie, CSRF_COOKIE, CSRF_HEADER', 'exported helpers'],
+          ]}
+        >
+          <Demo title="Headers of a POST and a GET">
+            <CsrfDemo />
           </Demo>
         </Section>
       </main>

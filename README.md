@@ -29,7 +29,7 @@ npm install @davydov-vyacheslav/widgets
 
 **GitHub Actions.** `secrets.GITHUB_TOKEN` works as `NODE_AUTH_TOKEN` only if the consuming repository is granted access under the package's settings (Package settings, Manage Actions access). Without that grant the install fails with 403 or 404.
 
-React 19 is a peer dependency. When the package moves to a private registry only the registry URL in that `.npmrc` changes.
+React 19 and `react-dom` are peer dependencies (`Dialog` renders into `body` with a portal). When the package moves to a private registry only the registry URL in that `.npmrc` changes.
 
 ## Use
 
@@ -59,16 +59,21 @@ import { AppShell, SettingsPanel, labelsByLocale } from '@davydov-vyacheslav/wid
 </AppShell>
 ```
 
-| Component        | What it is                                                                                                                                                                                                                                                                 |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `AppShell`       | Page frame: skip link, header, sidebar (`md` and up) or modal drawer (below), `main`. `hideChrome` renders only `children` in `main`; `layout` (`auto`, `wide`, `narrow`) forces the sidebar or the drawer. `sidebarCollapsible` lets the wide sidebar collapse to a rail. |
-| `AppHeader`      | Top bar: menu button (phone), logo and name, then `actions`, `switcher`, `profile` slots.                                                                                                                                                                                  |
-| `AppSwitcher`    | Button and panel with the apps from `apps.json`: stale-while-revalidate list, static fallback, current app marked.                                                                                                                                                         |
-| `ProfileMenu`    | Account button with a WAI-ARIA menu: who is signed in, extra entries, sign out. Makes no requests.                                                                                                                                                                         |
-| `SideNav`        | Navigation tree: leaves (links or buttons), collapsible groups, `aria-current="page"` on the active leaf.                                                                                                                                                                  |
-| `LanguageSelect` | Segmented buttons for up to three languages, a select for more; reports a change only. Stores nothing.                                                                                                                                                                     |
-| `SelectRow`      | Grouped-list row: label left, native `<select>` right (secondary ink, chevron, 44px, named by the label). Props `label`, `value`, `onChange(value)`, `disabled`, `children` (the options). No focus ring after a mouse pick; the keyboard keeps the `:focus-visible` ring. |
-| `SettingsPanel`  | Titled section: the language row plus whatever the app puts inside.                                                                                                                                                                                                        |
+| Component            | What it is                                                                                                                                                                                                                                                                 |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AppShell`           | Page frame: skip link, header, sidebar (`md` and up) or modal drawer (below), `main`. `hideChrome` renders only `children` in `main`; `layout` (`auto`, `wide`, `narrow`) forces the sidebar or the drawer. `sidebarCollapsible` lets the wide sidebar collapse to a rail. |
+| `AppHeader`          | Top bar: menu button (phone), logo and name, then `actions`, `switcher`, `profile` slots.                                                                                                                                                                                  |
+| `AppSwitcher`        | Button and panel with the apps from `apps.json`: stale-while-revalidate list, static fallback, current app marked.                                                                                                                                                         |
+| `ProfileMenu`        | Account button with a WAI-ARIA menu: who is signed in, extra entries, sign out. Makes no requests.                                                                                                                                                                         |
+| `SideNav`            | Navigation tree: leaves (links or buttons), collapsible groups, `aria-current="page"` on the active leaf.                                                                                                                                                                  |
+| `LanguageSelect`     | Segmented buttons for up to three languages, a select for more; reports a change only. Stores nothing.                                                                                                                                                                     |
+| `SelectRow`          | Grouped-list row: label left, native `<select>` right (secondary ink, chevron, 44px, named by the label). Props `label`, `value`, `onChange(value)`, `disabled`, `children` (the options). No focus ring after a mouse pick; the keyboard keeps the `:focus-visible` ring. |
+| `SettingsPanel`      | Titled section: the language row plus whatever the app puts inside.                                                                                                                                                                                                        |
+| `Dialog`             | Modal sheet (bottom sheet on phones, centred from 640px), rendered into `body`; the page behind is `inert`, focus moves in and returns to the opener, Escape calls `onClose`. No strings of its own.                                                                       |
+| `ConfirmDialog`      | A `Dialog` that asks before a destructive action: `title`, `body`, `confirmLabel`, `cancelLabel`, `busy`, `error`, `onConfirm`, `onCancel`. Focus starts on Cancel.                                                                                                        |
+| `Avatar`             | The user's picture, or a letter tile (1 or 2 letters, any `size`) when there is none or it fails to load. `ProfileMenu` uses it.                                                                                                                                           |
+| `Link`               | In-app link: a real anchor, routed through your `onNavigate(to)` on a plain click, left to the browser on a modified one.                                                                                                                                                  |
+| `AccountDataSection` | Account data block of a settings screen: export of the user's data and deletion of the account with a confirmation. You give `onExport`, `onDelete`, `deleteBody` (what is lost) and optionally `errorText`; the widget owns the flow.                                     |
 
 Collapsible sidebar (wide layout, default off): `sidebarCollapsible` puts a toggle first in the sidebar (`aria-expanded`, `aria-controls`; expanded it shows its label, in the rail it is icon only; names from the `hideNavigation`/`showNavigation` labels). Collapsed, the sidebar keeps its height (the full region height in both states) and shrinks to a rail of `--pw-sidebar-rail-w` (3rem including the 1px border: 47px of content, so the 44px buttons are centred) and the navigation stays usable: every top-level entry is a 44px icon (`NavItem.icon`; without one, a rounded badge with the first letter of the label), named by its label (`aria-label`). A small tooltip with the label (`aria-hidden`, `position: fixed`) shows on mouse hover and on keyboard focus, not on touch; Escape, blur and leaving hide it. The active leaf's icon is highlighted with `aria-current="page"`; an entry with `children` is a menu button (`aria-haspopup="menu"`) that opens a flyout beside the rail listing its leaves (`role="menu"`, `position: fixed` and placed from the trigger's rect, so a rail taller than the viewport scrolls and nothing is clipped; it closes on resize and scroll; Enter, Space, Arrow keys open it, arrows/Home/End move, Escape or Left returns focus to the group icon, Tab leaves, an outside press closes), the active child has `aria-current="page"` and the group icon of an active child `aria-current="true"`. Nested groups are flattened in the flyout. The sidebar and the rail add `env(safe-area-inset-left)` to their width and `env(safe-area-inset-bottom)` to their bottom padding. The width transition (150ms) is off under reduced motion and nothing waits for it. Uncontrolled: `defaultSidebarCollapsed`; controlled: `sidebarCollapsed` plus `onSidebarCollapsedChange(collapsed)`. The package stores nothing, so the app persists the choice. Below `md` the drawer is unchanged.
 
@@ -81,7 +86,49 @@ const [collapsed, setCollapsed] = useSidebarCollapsed({ storageKey: 'rwx.sidebar
 ;<AppShell sidebarCollapsible sidebarCollapsed={collapsed} onSidebarCollapsedChange={setCollapsed} … />
 ```
 
-Also exported: `parseApps`, `useApps`, `isCurrentApp`, `defaultLabels`, `labelsByLocale` (`en`, `ru`, `uk`, same wording as the apps), `resolveLabels` and the prop types.
+### Dialogs, account data, links and the CSRF middleware (0.3.0)
+
+These come from the sibling apps, where they were copied. Their texts are `Labels` (`cancel`, `dataTitle`, `exportData`, `exporting`, `deleteAccount`, `deleteAccountTitle`, `deleteAccountConfirm`, `genericError`; `en`, `ru`, `uk`); what the app owns is passed in: the calls, the wording of what is lost, the error text and the router.
+
+```tsx
+import { AccountDataSection, ConfirmDialog, Dialog, Link, createCsrfMiddleware } from '@davydov-vyacheslav/widgets'
+
+// settings screen: export and delete (the calls and the error text are the app's)
+;<AccountDataSection
+  labels={labelsByLocale[locale]}
+  deleteBody="Your projects, pins and share links are deleted for good."
+  onExport={downloadExport} // reject to show the error
+  onDelete={deleteAccount} // reject to keep the confirmation open
+  errorText={(e) => t(errorKey(e))}
+/>
+
+// a form dialog and a confirmation
+;<Dialog title="Rename project" onClose={close}>
+  …<button className="pw-btn">Save</button>
+</Dialog>
+;<ConfirmDialog
+  title="Delete?"
+  body="…"
+  confirmLabel="Delete"
+  cancelLabel="Cancel"
+  busy={busy}
+  error={error}
+  onConfirm={go}
+  onCancel={close}
+/>
+
+// in-app link
+;<Link to="/projects" onNavigate={navigate}>
+  Projects
+</Link>
+
+// openapi-fetch: CSRF header on unsafe requests, 401 reported (the package depends neither on openapi-fetch nor on your API types)
+api.use(createCsrfMiddleware({ onUnauthorized: () => signOut() }))
+```
+
+Button classes for dialog content: `pw-btn`, `pw-btn--danger`, `pw-btn--danger-outline`. Danger colours come from the host tokens `--danger` and `--danger-fg` (neutral fallbacks, light and dark). `Dialog` sits at `z-index: var(--pw-dialog-z, 60)`.
+
+Also exported: `inertOutside`, `isPlainLeftClick`, `initials`, `readCookie`, `CSRF_COOKIE`, `CSRF_HEADER`, `parseApps`, `useApps`, `isCurrentApp`, `defaultLabels`, `labelsByLocale` (`en`, `ru`, `uk`, same wording as the apps), `resolveLabels` and the prop types.
 
 - **Labels.** Every component takes `labels?: Partial<Labels>`; missing keys are English. The apps own their language: the package keeps no locale state.
 - **`apps.json`.** Contract, schema and caching rules: `docs/apps-json.md`, `schema/apps.schema.json` (also `@davydov-vyacheslav/widgets/apps.schema.json`).

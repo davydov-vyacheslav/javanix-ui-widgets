@@ -43,10 +43,12 @@
     "test": "vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepublishOnly": "npm run lint && npm run typecheck && npm test -- --run && npm run build"
+    "check:dist": "node scripts/check-dist.mjs",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test -- --run && npm run build && npm run check:dist"
   },
   "peerDependencies": {
-    "react": "^19.0.0"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

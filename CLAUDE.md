@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## State
 
-A React component library, built and verified (lint, typecheck, 143 tests, library build, `npm pack` contents). Published to GitHub Packages as `@davydov-vyacheslav/widgets`; the version exists only as a git tag `vX.Y.Z` (`git tag -l`, see Publish in the README); no document states the current number. Open items: `TODO.md`.
+A React component library, built and verified (lint, typecheck, 143 tests, library build, `npm pack` contents). Published to GitHub Packages as `@javanix-portal/widgets`; the version exists only as a git tag `vX.Y.Z` (`git tag -l`, see Publish in the README); no document states the current number. Open items: `TODO.md`.
 
 ## What this is
 
@@ -13,7 +13,7 @@ Shared UI for the sibling PWAs `proj-rwx` (RWX) and `proj-skill` (Skill Tree) in
 - UI only. No dashboard service, no iframes, no micro-frontends, no shared backend, no shared user settings: each app is isolated. The only runtime sharing is a public static `apps.json` (contract in `docs/apps-json.md`).
 - The language is stored by each app's own backend (the scheduler and server messages use it), so `LanguageSelect`/`SettingsPanel` only take a value and report a change.
 - Each app renders the same header and the same left navigation component itself (the Google "one bar" pattern); the apps' own screens, routes and nav items stay theirs. Persistent cross-app navigation inside one page is not a goal.
-- Published as an npm package, first to GitHub Packages, possibly to a private registry later. The scope is `@davydov-vyacheslav`.
+- Published as an npm package, first to GitHub Packages, possibly to a private registry later. The scope is `@javanix-portal`.
 
 ## Commands
 

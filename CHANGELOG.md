@@ -3,6 +3,13 @@
 The version of a release is its git tag (`vX.Y.Z`, see Publish in the README); `package.json` keeps the placeholder `0.0.0`.
 Earlier releases: `git tag -l` and the history.
 
+## [0.3.2]
+
+### Changed
+
+- **Renamed:** the package is `@javanix-portal/widgets` now (it was `@davydov-vyacheslav/widgets` up to 0.3.1). The repository moved to the organization `javanix-portal` (`javanix-portal/ui-widgets`) and GitHub Packages ties the npm scope to the owner, so the scope had to follow. Apps change the dependency name, the imports (`@javanix-portal/widgets`, `@javanix-portal/widgets/styles.css`, `@javanix-portal/widgets/apps.schema.json`) and the scope line of their `.npmrc` (`@javanix-portal:registry=https://npm.pkg.github.com`). No change to the components or their API.
+- The gallery moved to <https://javanix-portal.github.io/ui-widgets/>.
+
 ## [0.3.1]
 
 ### Added

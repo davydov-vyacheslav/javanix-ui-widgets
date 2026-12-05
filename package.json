@@ -1,5 +1,5 @@
 {
-  "name": "@davydov-vyacheslav/widgets",
+  "name": "@javanix-portal/widgets",
   "version": "0.0.0",
   "description": "Shared React UI for the sibling PWAs: app header with an app switcher and profile menu, left navigation shell, language setting.",
   "license": "LGPL-3.0-or-later",
@@ -29,7 +29,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/davydov-vyacheslav/javanix-ui-widgets.git"
+    "url": "git+https://github.com/javanix-portal/ui-widgets.git"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"

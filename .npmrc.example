@@ -2,5 +2,5 @@
 # The first line maps the scope to GitHub Packages; without it npm asks registry.npmjs.org and answers 404.
 # Never put a token here: NODE_AUTH_TOKEN comes from the environment (a classic PAT with read:packages locally,
 # secrets.GITHUB_TOKEN in GitHub Actions). When this moves to a private registry, only this registry URL changes.
-@davydov-vyacheslav:registry=https://npm.pkg.github.com
+@javanix-portal:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}

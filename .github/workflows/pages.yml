@@ -1,6 +1,6 @@
 name: Pages
 
-# Builds the component gallery (playground/) and publishes it to https://davydov-vyacheslav.github.io/javanix-ui-widgets/
+# Builds the component gallery (playground/) and publishes it to https://javanix-portal.github.io/ui-widgets/
 # Needs once: repository Settings > Pages > Source = GitHub Actions.
 on:
   push:
@@ -25,7 +25,7 @@ jobs:
           cache: npm
       - uses: actions/configure-pages@v6
       - run: npm ci
-      - run: npm run build:gallery -- --base /javanix-ui-widgets/
+      - run: npm run build:gallery -- --base /ui-widgets/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: gallery-dist

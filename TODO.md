@@ -58,4 +58,4 @@ proj-rwx mounts `AppShell` from 768px up; phones keep its own tab bar and do not
 - [ ] Low: a `--pw-hairline` width variable (RWX uses 0.5px, the widgets 1px); sub-item indent aligned under the parent label.
 - [x] Low to medium: an avatar `onError` fallback to the letter tile (done in 0.3.0: `Avatar`, used by `ProfileMenu`).
 - [ ] Low: keep one tree when `hideChrome` toggles; export `useWide`.
-- [ ] Prerequisite A1 for proj-rwx: publish `@davydov-vyacheslav/widgets` (done: name, `repository.url`, README `.npmrc` snippet; left: grant the `rwx` repository read access under the package's Manage Actions access). Until then proj-rwx's CI cannot install it.
+- [ ] Prerequisite A1 for proj-rwx: publish `@javanix-portal/widgets` (done: name, `repository.url`, README `.npmrc` snippet; left: grant the `rwx` repository read access under the package's Manage Actions access). Until then proj-rwx's CI cannot install it.

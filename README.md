@@ -2,9 +2,9 @@
 
 Shared React UI for the sibling PWAs (`proj-rwx`, `proj-skill`): an app header with an **app switcher** and a **profile menu**, a **left navigation** shell (sidebar from `md` up, drawer below), and a **language** setting. UI only: no backend, no shared state, no iframes. Every app stays isolated; the only thing the apps share at runtime is a public static `apps.json` listing the apps.
 
-The package is `@davydov-vyacheslav/widgets`.
+The package is `@javanix-portal/widgets`.
 
-**Live demo of every component: <https://davydov-vyacheslav.github.io/javanix-ui-widgets/>**
+**Live demo of every component: <https://javanix-portal.github.io/ui-widgets/>**
 
 ## Install (GitHub Packages)
 
@@ -12,15 +12,15 @@ The package lives on GitHub Packages, not on npmjs.org. npm needs two things, bo
 
 ```ini
 # see .npmrc.example (no token in it, NODE_AUTH_TOKEN comes from the environment)
-@davydov-vyacheslav:registry=https://npm.pkg.github.com
+@javanix-portal:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
-The first line maps the scope to the registry. It is what stops npm asking registry.npmjs.org. If it is missing from the `.npmrc` npm reads, the install fails with `404 Not Found - GET https://registry.npmjs.org/@davydov-vyacheslav%2fwidgets`. The second line hands the token to the registry.
+The first line maps the scope to the registry. It is what stops npm asking registry.npmjs.org. If it is missing from the `.npmrc` npm reads, the install fails with `404 Not Found - GET https://registry.npmjs.org/@javanix-portal%2fwidgets`. The second line hands the token to the registry.
 
 ```bash
 export NODE_AUTH_TOKEN=<token>   # in the shell; do not write it into the repository
-npm install @davydov-vyacheslav/widgets
+npm install @javanix-portal/widgets
 ```
 
 **The token.** GitHub Packages (npm) accepts a classic personal access token with the `read:packages` scope; fine-grained tokens are not supported by the npm registry there (stated in the GitHub Packages docs, "Working with the npm registry"). Any existing classic token with that scope can be reused. Instead of the environment variable you can put the line `//npm.pkg.github.com/:_authToken=<token>` into `~/.npmrc` (your home directory, never the repository). The account behind the token needs read access to the package.
@@ -34,8 +34,8 @@ React 19 and `react-dom` are peer dependencies (`Dialog` renders into `body` wit
 ## Use
 
 ```tsx
-import '@davydov-vyacheslav/widgets/styles.css' // once, in the app entry
-import { AppShell, SettingsPanel, labelsByLocale } from '@davydov-vyacheslav/widgets'
+import '@javanix-portal/widgets/styles.css' // once, in the app entry
+import { AppShell, SettingsPanel, labelsByLocale } from '@javanix-portal/widgets'
 
 ;<AppShell
   appName="RWX"
@@ -93,7 +93,7 @@ const [collapsed, setCollapsed] = useSidebarCollapsed({ storageKey: 'rwx.sidebar
 These come from the sibling apps, where they were copied. Their texts are `Labels` (`cancel`, `dataTitle`, `exportData`, `exporting`, `deleteAccount`, `deleteAccountTitle`, `deleteAccountConfirm`, `genericError`; `en`, `ru`, `uk`); what the app owns is passed in: the calls, the wording of what is lost, the error text and the router.
 
 ```tsx
-import { AccountDataSection, ConfirmDialog, Dialog, Link, createCsrfMiddleware } from '@davydov-vyacheslav/widgets'
+import { AccountDataSection, ConfirmDialog, Dialog, Link, createCsrfMiddleware } from '@javanix-portal/widgets'
 
 // settings screen: export and delete (the calls and the error text are the app's)
 ;<AccountDataSection
@@ -133,7 +133,7 @@ Button classes for dialog content: `pw-btn`, `pw-btn--danger`, `pw-btn--danger-o
 Also exported: `inertOutside`, `isPlainLeftClick`, `initials`, `readCookie`, `CSRF_COOKIE`, `CSRF_HEADER`, `parseApps`, `useApps`, `isCurrentApp`, `defaultLabels`, `labelsByLocale` (`en`, `ru`, `uk`, same wording as the apps), `resolveLabels` and the prop types.
 
 - **Labels.** Every component takes `labels?: Partial<Labels>`; missing keys are English. The apps own their language: the package keeps no locale state.
-- **`apps.json`.** Contract, schema and caching rules: `docs/apps-json.md`, `schema/apps.schema.json` (also `@davydov-vyacheslav/widgets/apps.schema.json`).
+- **`apps.json`.** Contract, schema and caching rules: `docs/apps-json.md`, `schema/apps.schema.json` (also `@javanix-portal/widgets/apps.schema.json`).
 - **Styling.** One stylesheet (`styles.css`), classes prefixed `pw-`, no Tailwind needed. Colours come from the host app's tokens when it defines them (rwx: `--text`, `--text-2`, `--separator`, `--on-accent`; skill: `--fg`, `--muted`, `--line`, `--accent-fg`; both: `--bg`, `--surface`, `--accent`) and fall back to neutral light and dark values. Dark follows `prefers-color-scheme`, with the apps' `data-theme="light" | "dark"` override on `<html>`. Tokens are read on `:root`.
 - **Public CSS variables** (set them on `:root` or on an ancestor of the shell to override): `--pw-header-h` (header height without the top inset, default `3.5rem`), `--pw-sidebar-w` (expanded sidebar width without the left safe-area inset and including its 1px border, `14rem`), `--pw-sidebar-rail-w` (rail width, same rules, `3rem`), `--pw-ease` (the easing of the width transition and popovers). Colour tokens are the `--pw-*` aliases at the top of `styles.css`. The `pw-*` class names are not a stable API.
 - **Accessibility.** 44 px targets, `:focus-visible` ring, Escape closes popovers and the drawer and returns focus, arrow keys in the switcher and the profile menu, `aria-expanded`/`aria-controls`/`aria-current`, the drawer is a modal dialog with the page behind it `inert`, reduced motion respected.
@@ -141,7 +141,7 @@ Also exported: `inertOutside`, `isPlainLeftClick`, `initials`, `readCookie`, `CS
 
 ## Demo
 
-A gallery of every component, live (light and dark, en/ru/uk, wide and phone width): <https://davydov-vyacheslav.github.io/javanix-ui-widgets/> (published by `.github/workflows/pages.yml` on every push to `main`). Locally: `npm run dev`; the static build is `npm run build:gallery`.
+A gallery of every component, live (light and dark, en/ru/uk, wide and phone width): <https://javanix-portal.github.io/ui-widgets/> (published by `.github/workflows/pages.yml` on every push to `main`). Locally: `npm run dev`; the static build is `npm run build:gallery`.
 
 ## Develop
 

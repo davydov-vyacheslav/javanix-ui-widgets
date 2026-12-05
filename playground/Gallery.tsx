@@ -298,10 +298,10 @@ export function Gallery() {
         <section className="g-section">
           <h2>How to read this page</h2>
           <p className="g-summary">
-            Seven components of <code>@javanix-portal/widgets</code>, each live. The controls above switch the
-            colour theme (<code>data-theme</code> on <code>&lt;html&gt;</code>, or follow the system) and the language
-            of the built-in labels (<code>labelsByLocale</code>: en, ru, uk). Below 768px a popover opens as a
-            full-width sheet at the top of the screen, as in an app.
+            Seven components of <code>@javanix-portal/widgets</code>, each live. The controls above switch the colour
+            theme (<code>data-theme</code> on <code>&lt;html&gt;</code>, or follow the system) and the language of the
+            built-in labels (<code>labelsByLocale</code>: en, ru, uk). Below 768px a popover opens as a full-width sheet
+            at the top of the screen, as in an app.
           </p>
           <h3>Host tokens</h3>
           <p className="g-summary">

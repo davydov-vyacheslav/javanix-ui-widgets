@@ -454,7 +454,6 @@ html[data-pw-scroll-locked] {
   background: var(--pw-accent-soft);
   color: var(--pw-accent);
   font-weight: 600;
-  box-shadow: inset 3px 0 0 var(--pw-accent);
 }
 .pw-nav-group {
   font-weight: 600;
@@ -480,8 +479,56 @@ html[data-pw-scroll-locked] {
 .pw-chevron[data-open='true'] {
   transform: rotate(90deg);
 }
-.pw-nav-sub {
-  padding-inline-start: 0.75rem;
+.pw-nav-badge,
+.pw-nav-dot {
+  flex: none;
+  border-radius: 999px;
+  background: var(--pw-danger);
+  color: var(--pw-on-danger);
+}
+.pw-nav-badge {
+  min-width: 1.25rem;
+  padding: 0 0.375rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-align: center;
+}
+.pw-nav-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+/* the group's chevron keeps its place at the end; the mark sits just before it */
+.pw-nav-badge + .pw-chevron,
+.pw-nav-dot + .pw-chevron,
+.pw-visually-hidden + .pw-chevron {
+  margin-inline-start: 0.5rem;
+}
+.pw-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.pw-rail-marked {
+  position: relative;
+  display: inline-flex;
+}
+.pw-rail-dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  box-shadow: 0 0 0 2px var(--pw-surface);
+}
+/* a row without an icon: the text steps in a little instead of hugging the edge */
+.pw-nav-item > .pw-nav-label:first-child {
+  margin-inline-start: 0.5rem;
+}
+/* sections are indented inside the row, so hover and current fill start at the same edge as the group's */
+.pw-nav-sub .pw-nav-item {
+  padding-inline-start: 1rem;
 }
 
 /* collapsed rail: one 44px icon button per top-level entry, groups open a flyout to the side */
@@ -523,7 +570,6 @@ html[data-pw-scroll-locked] {
 .pw-rail-item[aria-current] {
   background: var(--pw-accent-soft);
   color: var(--pw-accent);
-  box-shadow: inset 3px 0 0 var(--pw-accent);
 }
 .pw-rail-icon {
   display: inline-flex;
@@ -550,6 +596,8 @@ html[data-pw-scroll-locked] {
   min-width: 12rem;
   max-height: calc(100dvh - 1rem);
   overflow-y: auto;
+  /* fade only: a moving transform would skew the origin measured in RailNav */
+  animation: pw-fade 120ms;
 }
 .pw-rail-tip {
   position: fixed;
@@ -569,7 +617,6 @@ html[data-pw-scroll-locked] {
   background: var(--pw-accent-soft);
   color: var(--pw-accent);
   font-weight: 600;
-  box-shadow: inset 3px 0 0 var(--pw-accent);
 }
 
 /* drawer (below md) */

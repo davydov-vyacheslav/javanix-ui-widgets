@@ -79,6 +79,8 @@ Collapsible sidebar (wide layout, default off): `sidebarCollapsible` puts a togg
 
 `NavItem.icon?: ReactNode` is your own inline SVG or component (the package bundles no icon set). It is decorative (`aria-hidden`) in the tree and the rail; the accessible name is always the label.
 
+`NavItem.badge?: number | boolean` marks an entry: a positive number is a count pill at the end of the row (`99+` above 99), `true` a plain dot (a group with something inside), `0`/`false` nothing; the collapsed rail shows a dot for any mark. `NavItem.badgeLabel` is the spoken text of the mark (added to the accessible name).
+
 Hook `useSidebarCollapsed({ storageKey, breakpoint? })` returns `[collapsed, setCollapsed]` for `sidebarCollapsed` / `onSidebarCollapsedChange`. Until the user toggles, the sidebar is expanded from `breakpoint` (a CSS length, default `80rem`) and a rail below it; after the first toggle the choice wins at every width and is kept in `localStorage` under `storageKey` (`rail` or `expanded`; every access is in `try/catch`, on failure the choice lives in memory). Use a different key per app.
 
 ```tsx
@@ -157,7 +159,7 @@ npm run format:check   # Prettier (no semicolons, single quotes, 120 columns)
 
 ## Publish
 
-The git tag is the only source of the version; `version` in `package.json` is the placeholder `0.0.0` and is never edited by hand. Push a tag `vX.Y.Z` (for example `v0.2.0`): `.github/workflows/publish.yml` checks the tag is semver, stamps it into `package.json`, lints, typechecks, tests, builds and runs `npm publish` to GitHub Packages. A tag with a hyphen (`v0.2.0-rc.1`) is a prerelease and is published under the `next` dist-tag, so `npm install` does not pick it up by default. The workflow refuses to run while the package scope is not the lowercase repository owner. Nothing is published from this repository by hand.
+The git tag is the only source of the version; `version` in `package.json` is the placeholder `0.0.0` and is never edited by hand. Push a tag `vX.Y.Z` (for example `v0.2.0`): `.github/workflows/publish.yml` checks the tag is semver, stamps it into `package.json`, lints, typechecks, tests, builds and runs `npm publish` to GitHub Packages. A tag with a hyphen (`v0.2.0-rc.1`) is a prerelease and is published under the `next` dist-tag, so `npm install` does not pick it up by default. The workflow refuses to run while the package scope is not the lowercase repository owner. Nothing is published from this repository by hand. Add the release's entry to `CHANGELOG.md` before tagging.
 
 ## License
 

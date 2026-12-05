@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { cx } from './cx'
 import { resolveLabels, type Labels } from './labels'
-import { ancestorsOf, type NavItem } from './SideNav'
+import { ancestorsOf, hasBadge, type NavItem } from './SideNav'
 import { usePopover } from './usePopover'
 
 interface RailNavProps {
@@ -37,16 +37,20 @@ function tipProps(tip: TipHandlers, label: string) {
 
 /** Decorative face of a rail entry: the item's icon, or a rounded badge with the first letter of the label. */
 function Face({ item }: { item: NavItem }) {
-  if (item.icon) {
-    return (
-      <span className="pw-rail-icon" aria-hidden="true">
-        {item.icon}
-      </span>
-    )
-  }
-  return (
+  const face = item.icon ? (
+    <span className="pw-rail-icon" aria-hidden="true">
+      {item.icon}
+    </span>
+  ) : (
     <span className="pw-rail-badge" aria-hidden="true">
       {(Array.from(item.label.trim())[0] ?? '?').toUpperCase()}
+    </span>
+  )
+  if (!hasBadge(item)) return face
+  return (
+    <span className="pw-rail-marked">
+      {face}
+      <span className="pw-nav-dot pw-rail-dot" aria-hidden="true" />
     </span>
   )
 }
@@ -116,8 +120,18 @@ function RailGroup({
     if (!open) return
     const trigger = triggerRef.current?.getBoundingClientRect()
     if (!trigger) return
-    const height = flyoutRef.current?.offsetHeight ?? 0
-    setPos({ left: trigger.right + 4, top: Math.max(8, Math.min(trigger.top, window.innerHeight - height - 8)) })
+    const flyout = flyoutRef.current
+    const height = flyout?.offsetHeight ?? 0
+    // where the flyout's left/top 0 lands is the origin of its containing block (the viewport, or an ancestor with
+    // `contain: layout` / `transform`): measured as the box minus the inline offset it currently has (it may still hold
+    // the position of the previous opening), so the coordinates are made relative to that origin
+    const box = flyout?.getBoundingClientRect()
+    const originLeft = box ? box.left - (parseFloat(flyout?.style.left ?? '') || 0) : 0
+    const originTop = box ? box.top - (parseFloat(flyout?.style.top ?? '') || 0) : 0
+    setPos({
+      left: trigger.right + 4 - originLeft,
+      top: Math.max(8, Math.min(trigger.top, window.innerHeight - height - 8)) - originTop,
+    })
   }, [open, triggerRef])
 
   // a fixed flyout would drift away from its trigger: close it when the page or the rail scrolls or the window resizes
@@ -136,11 +150,13 @@ function RailGroup({
 
   const entries = () => [...(menuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])]
 
+  // focus moves into the menu once it is placed: while it is still hidden at 0,0 the browser refuses the focus
+  const placed = pos !== undefined
   useEffect(() => {
-    if (!open) return
+    if (!open || !placed) return
     const all = entries()
     all[openAt.current === 'last' ? all.length - 1 : 0]?.focus()
-  }, [open])
+  }, [open, placed])
 
   const onTriggerKeyDown = (event: KeyboardEvent) => {
     const forward = event.key === 'ArrowDown' || event.key === 'ArrowRight'

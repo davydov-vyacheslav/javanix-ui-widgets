@@ -90,3 +90,31 @@ describe('SideNav navigation', () => {
     expect(onNavigate.mock.calls[0]?.[0]).toMatchObject({ id: 'settings' })
   })
 })
+
+describe('SideNav badges', () => {
+  const marked: NavItem[] = [
+    {
+      id: 'g',
+      label: 'Group',
+      badge: true,
+      children: [
+        { id: 'a', label: 'Alpha', href: '/a', badge: 12, badgeLabel: '12 expired' },
+        { id: 'b', label: 'Beta', href: '/b', badge: 0 },
+        { id: 'c', label: 'Gamma', href: '/c', badge: 150 },
+      ],
+    },
+  ]
+
+  it('shows a count pill after the label, 99+ above 99, nothing at zero, a plain dot on the group', () => {
+    const { container } = render(<SideNav items={marked} defaultExpandedIds={['g']} />)
+    const pills = [...container.querySelectorAll('.pw-nav-badge')].map((x) => x.textContent)
+    expect(pills).toEqual(['12', '99+'])
+    expect(container.querySelectorAll('.pw-nav-dot')).toHaveLength(1)
+    expect(container.querySelector('a[href="/b"] .pw-nav-badge')).toBeNull()
+  })
+
+  it('adds the spoken text to the accessible name only', () => {
+    render(<SideNav items={marked} defaultExpandedIds={['g']} />)
+    expect(screen.getByRole('link', { name: 'Alpha 12 expired' })).toBeTruthy()
+  })
+})

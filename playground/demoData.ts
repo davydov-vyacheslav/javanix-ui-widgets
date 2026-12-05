@@ -21,9 +21,10 @@ export const nav: NavItem[] = [
     id: 'media',
     label: 'Media',
     icon: MediaIcon,
+    badge: true,
     children: [
-      { id: 'books', label: 'Books', href: '#books' },
-      { id: 'movies', label: 'Movies', href: '#movies' },
+      { id: 'books', label: 'Books', href: '#books', badge: 3, badgeLabel: '3 expired' },
+      { id: 'movies', label: 'Movies', href: '#movies', badge: 120, badgeLabel: 'more than 99 expired' },
     ],
   },
   {

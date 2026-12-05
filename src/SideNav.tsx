@@ -14,6 +14,14 @@ export interface NavItem {
    * without it the rail shows a badge with the first letter of the label.
    */
   icon?: ReactNode
+  /**
+   * Optional status mark. A positive number is a count pill at the end of the row (`99+` above 99); `true` is a plain
+   * dot (a group that has something inside; its sections carry the counts). `0`, `false` and `undefined` show nothing.
+   * The rail shows a dot for any mark. Decorative: put the meaning in `label` or `badgeLabel`.
+   */
+  badge?: number | boolean
+  /** Spoken text of the mark, appended to the accessible name (e.g. "3 expired"); without it the mark is silent. */
+  badgeLabel?: string
   children?: readonly NavItem[]
 }
 
@@ -40,6 +48,28 @@ export function ancestorsOf(items: readonly NavItem[], targetId: string, trail: 
     }
   }
   return null
+}
+
+/** Whether an item carries a visible mark. */
+export const hasBadge = (item: NavItem) => (typeof item.badge === 'number' ? item.badge > 0 : item.badge === true)
+
+/** The row's mark: a count pill or a dot, plus the spoken text; renders nothing without a mark. */
+function Badge({ item }: { item: NavItem }) {
+  if (!hasBadge(item)) return null
+  const n = item.badge
+  return (
+    <>
+      <span className={typeof n === 'number' ? 'pw-nav-badge' : 'pw-nav-dot'} aria-hidden="true">
+        {typeof n === 'number' ? (n > 99 ? '99+' : n) : null}
+      </span>
+      {item.badgeLabel && (
+        <>
+          {' '}
+          <span className="pw-visually-hidden">{item.badgeLabel}</span>
+        </>
+      )}
+    </>
+  )
 }
 
 interface LevelProps {
@@ -76,6 +106,7 @@ function NavLevel({ items, activeId, baseId, isOpen, toggle, onNavigate, nested 
                   </span>
                 )}
                 <span className="pw-nav-label">{item.label}</span>
+                <Badge item={item} />
                 <span className="pw-chevron" data-open={open}>
                   <ChevronIcon />
                 </span>
@@ -103,6 +134,7 @@ function NavLevel({ items, activeId, baseId, isOpen, toggle, onNavigate, nested 
               </span>
             )}
             <span className="pw-nav-label">{item.label}</span>
+            <Badge item={item} />
           </>
         )
         return (
